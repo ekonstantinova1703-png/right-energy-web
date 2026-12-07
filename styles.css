@@ -72,6 +72,52 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   color: #1b1b1b;
 }
 
+@media (min-width: 901px) {
+  .site-header {
+    /* Match the 1820 px inner grid of the 1920 px Hero frame. */
+    --header-unit: calc(100cqw / 1820);
+    container-type: inline-size;
+    inset-inline: 0;
+    width: min(94.7916666667%, 1820px);
+    margin-inline: auto;
+  }
+  .brand img { width: calc(103.336 * var(--header-unit)); height: auto; }
+  .navigation {
+    align-items: flex-start;
+    flex-shrink: 0;
+    gap: calc(69.3145 * var(--header-unit));
+    width: calc(427 * var(--header-unit));
+    min-height: calc(35 * var(--header-unit));
+    padding: calc(3.6855 * var(--header-unit)) calc(9 * var(--header-unit)) 0 calc(3.6855 * var(--header-unit));
+    border-radius: calc(6.45 * var(--header-unit));
+  }
+  .navigation__links {
+    display: grid;
+    grid-template-columns: 61fr 60fr 60fr 67fr;
+    flex: 0 0 calc(248 * var(--header-unit));
+  }
+  .navigation button {
+    display: grid;
+    align-items: start;
+    justify-items: center;
+    height: calc(27 * var(--header-unit));
+    padding: calc(6.34275 * var(--header-unit)) 0 0;
+    font-size: calc(10.135 * var(--header-unit));
+    line-height: calc(16.216 * var(--header-unit));
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .navigation .navigation__contact {
+    flex: 0 0 auto;
+    width: calc(97 * var(--header-unit));
+    margin-top: calc(.202 * var(--header-unit));
+    padding-top: calc(5 * var(--header-unit));
+    border-radius: calc(3 * var(--header-unit));
+    font-size: calc(10 * var(--header-unit));
+    letter-spacing: normal;
+  }
+}
+
 .hero {
   position: relative;
   isolation: isolate;
@@ -341,7 +387,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .preview-dialog h2 { margin: 6px 48px 12px 0; }
 .preview-dialog__image { margin-top: 16px; }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .site-header { top: 16px; }
   .menu-toggle { min-height: 44px; padding-inline: 16px; background: #1b1b1b; border-radius: 6px; font-size: 13px; }
   .navigation {

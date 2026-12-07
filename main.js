@@ -1,6 +1,6 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".navigation");
-const mobileViewport = window.matchMedia("(max-width: 700px)");
+const mobileViewport = window.matchMedia("(max-width: 900px)");
 const dialog = document.querySelector(".preview-dialog");
 const dialogTitle = dialog.querySelector("#preview-title");
 const dialogMessage = dialog.querySelector(".preview-dialog__message");
