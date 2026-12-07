@@ -148,18 +148,23 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .hero__series li[aria-current] { border-color: #fff; color: rgb(255 255 255 / 70%); }
 
 .about {
+  container-type: inline-size;
+  max-inline-size: 1920px;
+  margin-inline: auto;
+}
+
+.about__layout {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 64px;
-  min-height: max(675px, 56.25vw);
-  padding: clamp(42px, 4.6875vw, 90px) var(--gutter) clamp(42px, 4.6354vw, 89px);
+  gap: 50px;
+  padding: 42px var(--gutter);
 }
 
-.about__top { display: flex; justify-content: space-between; gap: 20px; }
+.about__top { display: flex; flex-direction: column; gap: 20px; }
 .about h2 { font-size: 14px; font-weight: 400; letter-spacing: -.04em; color: rgb(0 0 0 / 70%); }
-.case { display: flex; gap: 8px; width: min(45%, 425px); }
-.case__number { flex: 0 0 32px; padding-top: 5px; font-size: 14px; letter-spacing: -.04em; color: rgb(0 0 0 / 30%); }
+.case { display: flex; align-items: flex-start; align-self: flex-end; gap: 8px; width: min(100%, 425px); }
+.case__number { flex: 0 0 32px; padding-top: 5px; font-size: 14px; line-height: 1.15; letter-spacing: -.04em; color: rgb(0 0 0 / 30%); }
 .case__preview { min-width: 0; flex: 1; }
 .case__image {
   position: relative;
@@ -189,6 +194,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 .case__caption span { color: rgb(0 0 0 / 42%); }
 .case__caption button {
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
@@ -200,10 +206,49 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 .about__statement {
   max-width: 837px;
-  font-size: clamp(32px, 2.5vw, 48px);
+  font-size: clamp(28px, 5vw, 36px);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -.06em;
+}
+
+.about__desktop-break { display: none; }
+
+@media (min-width: 901px) {
+  .about__layout {
+    /* One design unit at the 1920 px reference width. */
+    --about-unit: calc(100cqw / 1920);
+    gap: 0;
+    min-height: calc(1080 * var(--about-unit));
+    padding: calc(90 * var(--about-unit)) calc(50 * var(--about-unit)) calc(89 * var(--about-unit));
+  }
+
+  .about__top { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+  .about h2, .case__number {
+    font-size: calc(14 * var(--about-unit));
+    line-height: 1.15;
+    text-box: trim-both cap alphabetic;
+    white-space: nowrap;
+  }
+  .case { align-self: flex-start; gap: calc(8 * var(--about-unit)); width: calc(425 * var(--about-unit)); }
+  .case__number { flex-basis: calc(32 * var(--about-unit)); padding-top: calc(5 * var(--about-unit)); }
+  .about .case__image { border-radius: calc(8 * var(--about-unit)); }
+  .case__caption {
+    gap: calc(5 * var(--about-unit));
+    padding-top: calc(25 * var(--about-unit));
+    font-size: calc(16 * var(--about-unit));
+    line-height: 1.125;
+  }
+  .case__caption span { color: rgb(0 0 0 / 27%); }
+  .case__caption button { min-height: 0; color: rgb(0 0 0 / 61%); }
+  .about__statement {
+    max-width: calc(837 * var(--about-unit));
+    min-height: calc(135 * var(--about-unit));
+    font-size: calc(48 * var(--about-unit));
+    text-box: trim-both cap alphabetic;
+    white-space: nowrap;
+  }
+  .about__desktop-break { display: revert; }
 }
 
 .preview-dialog {
@@ -251,8 +296,4 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .hero__description { color: #fff; text-align: start; line-height: 1.35; }
   .hero__series { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; font-size: 12px; }
   .hero__series li { padding-bottom: 8px; color: rgb(255 255 255 / 65%); }
-  .about { min-height: 0; gap: 50px; }
-  .about__top { flex-direction: column; }
-  .case { width: min(100%, 425px); align-self: flex-end; }
-  .case__caption button { min-height: 44px; }
 }
