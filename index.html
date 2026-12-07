@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Райт Энергия — источники бесперебойного питания, батарейные решения и инженерная поддержка.">
+    <title>Райт Энергия</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header" data-node-id="361:22">
+      <a class="brand" href="#home">
+        <img src="assets/logo.svg" alt="Райт Энергия — на главную">
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Меню</button>
+      <nav class="navigation" id="navigation" aria-label="Основная навигация">
+        <div class="navigation__links">
+          <button type="button" data-preview="Каталог">Каталог</button>
+          <button type="button" data-preview="Решения">Решения</button>
+          <button type="button" data-preview="Дилерам">Дилерам</button>
+          <button type="button" data-preview="Контакты">Контакты</button>
+        </div>
+        <button class="navigation__contact" type="button" data-preview="Связаться">Связаться</button>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title" data-node-id="361:2">
+        <img class="hero__background" src="assets/hero.png" alt="" fetchpriority="high">
+        <div class="hero__content">
+          <h1 id="hero-title">Источники<br>бесперебойного<br>питания</h1>
+          <div class="hero__intro">
+            <p class="hero__brand">[Райт Энергия]</p>
+            <p class="hero__description">Онлайн-ИБП двойного преобразования, батарейные решения и инженерная поддержка. Начните с объекта, который нужно защитить: подбор учтёт нагрузку, фазность и требуемое время автономии.</p>
+          </div>
+        </div>
+        <ol class="hero__series" aria-label="Серии оборудования">
+          <li aria-current="true"><span>[01]</span> Серия ПТ0454</li>
+          <li><span>[02]</span> Серия ПТ0454</li>
+          <li><span>[03]</span> Серия ПТ0454</li>
+          <li><span>[04]</span> Серия ПТ0454</li>
+        </ol>
+      </section>
+
+      <section class="about" aria-labelledby="about-title" data-node-id="364:2">
+        <div class="about__top">
+          <h2 id="about-title">О компании</h2>
+          <figure class="case">
+            <span class="case__number" aria-hidden="true">[04]</span>
+            <div class="case__preview">
+              <div class="case__image">
+                <img src="assets/about-case.png" alt="Оборудование на площадке на фоне гор" loading="lazy">
+              </div>
+              <figcaption class="case__caption">
+                <span>Малая мощность</span>
+                <button type="button" data-preview="Малая мощность" data-case>Смотреть кейс</button>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+        <p class="about__statement">«Райт Энергия» — поставщик систем бесперебойного электропитания из Санкт-Петербурга</p>
+      </section>
+    </main>
+
+    <dialog class="preview-dialog" aria-labelledby="preview-title">
+      <form method="dialog">
+        <button class="preview-dialog__close" type="submit" aria-label="Закрыть" autofocus>×</button>
+      </form>
+      <h2 id="preview-title"></h2>
+      <p class="preview-dialog__message"></p>
+      <div class="case__image preview-dialog__image" hidden>
+        <img src="assets/about-case.png" alt="Оборудование на площадке на фоне гор" loading="lazy">
+      </div>
+    </dialog>
+  </body>
+</html>
