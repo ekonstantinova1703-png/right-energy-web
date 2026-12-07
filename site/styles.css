@@ -366,6 +366,49 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .about__desktop-break { display: revert; }
 }
 
+.image-feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 8 / 5;
+  background: #06112a;
+}
+
+.image-feature__background {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  z-index: -1;
+  width: 111.1458333333%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.image-feature__markers {
+  /* The 1920 × 1200 source frame defines the artwork and marker coordinates. */
+  --feature-unit: calc(100cqw / 1920);
+  display: flex;
+  flex-direction: column;
+  padding-block-start: calc(295 * var(--feature-unit));
+}
+
+.image-feature__row {
+  padding-block-start: calc(var(--marker-space, 0) * var(--feature-unit));
+  padding-inline-start: calc(var(--marker-x) * var(--feature-unit));
+}
+.image-feature__row--upper { --marker-x: 365; }
+.image-feature__row--middle { --marker-x: 1439; --marker-space: 245; }
+.image-feature__row--lower { --marker-x: 754; --marker-space: 214; }
+
+.image-feature__marker {
+  display: block;
+  width: calc(206 * var(--feature-unit));
+  height: calc(47 * var(--feature-unit));
+  background: #d9d9d9;
+}
+
 .preview-dialog {
   width: min(440px, calc(100% - 32px));
   max-height: 88vh;
