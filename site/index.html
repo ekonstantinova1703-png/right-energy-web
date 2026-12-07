@@ -27,7 +27,12 @@
 
     <main id="home">
       <section class="hero" aria-labelledby="hero-title" data-node-id="361:2">
-        <img class="hero__background" src="assets/hero.png" alt="" fetchpriority="high">
+        <picture>
+          <source type="image/webp"
+            srcset="assets/hero-1200.webp 1200w, assets/hero-2400.webp 2400w, assets/hero-3600.webp 3600w, assets/hero-4800.webp 4800w"
+            sizes="(max-width: 900px) max(100vw, 1140px), 113.34vw">
+          <img class="hero__background" src="assets/hero.png" alt="" fetchpriority="high">
+        </picture>
         <div class="hero__layout">
           <div class="hero__content">
             <h1 id="hero-title">Источники<br>бесперебойного<br>питания</h1>
@@ -53,7 +58,12 @@
               <span class="case__number" aria-hidden="true">[04]</span>
               <div class="case__preview">
                 <div class="case__image">
-                  <img src="assets/about-case.png" alt="Оборудование на площадке на фоне гор" loading="lazy">
+                  <picture>
+                    <source type="image/webp"
+                      srcset="assets/about-case-1920.webp 1920w, assets/about-case-3840.webp 3840w, assets/about-case-5760.webp 5760w"
+                      sizes="(min-width: 901px) min(112.87vw, 2167px), min(calc(562.88vw - 450.3px), 2167px)">
+                    <img src="assets/about-case.png" alt="Оборудование на площадке на фоне гор" loading="lazy">
+                  </picture>
                 </div>
                 <figcaption class="case__caption">
                   <span>Малая мощность</span>
@@ -69,7 +79,12 @@
       </section>
 
       <div class="image-feature" id="image-feature" aria-hidden="true" data-node-id="365:2">
-        <img class="image-feature__background" src="assets/image-feature.png" alt="" loading="lazy" data-node-id="365:3">
+        <picture>
+          <source type="image/webp"
+            srcset="assets/image-feature-1200.webp 1200w, assets/image-feature-2400.webp 2400w, assets/image-feature-3600.webp 3600w, assets/image-feature-4800.webp 4800w"
+            sizes="111.15vw">
+          <img class="image-feature__background" src="assets/image-feature.png" alt="" loading="lazy" data-node-id="365:3">
+        </picture>
         <div class="image-feature__markers">
           <div class="image-feature__row image-feature__row--upper">
             <span class="image-feature__marker" data-node-id="365:5"></span>
@@ -91,7 +106,12 @@
       <h2 id="preview-title"></h2>
       <p class="preview-dialog__message"></p>
       <div class="case__image preview-dialog__image" hidden>
-        <img src="assets/about-case.png" alt="Оборудование на площадке на фоне гор" loading="lazy">
+        <picture>
+          <source type="image/webp"
+            srcset="assets/about-case-1920.webp 1920w, assets/about-case-3840.webp 3840w, assets/about-case-5760.webp 5760w"
+            sizes="min(calc(562.88vw - 450.3px), 2207px)">
+          <img src="assets/about-case.png" alt="Оборудование на площадке на фоне гор" loading="lazy">
+        </picture>
       </div>
     </dialog>
   </body>
