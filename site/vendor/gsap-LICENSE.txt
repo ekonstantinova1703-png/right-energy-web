@@ -1,0 +1,3 @@
+GSAP and CustomEase v3.15.1, from the official gsap npm distribution.
+Copyright Webflow, Inc.
+Standard No Charge license: https://gsap.com/standard-license/
