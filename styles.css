@@ -288,15 +288,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   position: relative;
   display: block;
   overflow: hidden;
+  flex: 0 0 20px;
   width: 20px;
   aspect-ratio: 1;
 }
 .eclipse__disk { position: absolute; inset: 0; transform-origin: center; }
 .eclipse__disk--secondary { opacity: 0; }
 .eclipse__disk img { position: absolute; display: block; height: auto; }
-.eclipse__face { top: 10.3%; left: 10.3%; width: 79.4%; }
-.eclipse__light { top: 0; left: 0; width: 100%; }
-.eclipse__rim { top: 9.625%; left: 9.625%; width: 80.75%; }
+.eclipse__face { top: 10.3%; left: 10.3%; width: 79.4%; filter: brightness(.14); }
+.eclipse__light { top: 0; left: 0; width: 100%; opacity: .48; }
+.eclipse__scatter { top: 0; left: 0; width: 100%; opacity: .82; }
+.eclipse__rim { top: 9.625%; left: 9.625%; width: 80.75%; filter: drop-shadow(0 0 .45px #73aaff); }
 .case__preview { min-width: 0; flex: 1; }
 .case__image {
   position: relative;
@@ -364,7 +366,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   }
   .case { align-self: flex-start; gap: calc(8 * var(--about-unit)); width: calc(425 * var(--about-unit)); }
   .case__index { flex-basis: calc(32 * var(--about-unit)); }
-  .case__eclipse { width: calc(20 * var(--about-unit)); }
   .about .case__image { border-radius: calc(8 * var(--about-unit)); }
   .case__caption {
     gap: calc(5 * var(--about-unit));

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+  <defs>
+    <clipPath id="disk">
+      <circle cx="10" cy="10" r="7.92"/>
+    </clipPath>
+    <radialGradient id="near" cx="4.3" cy="4.65" r="7.9" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EDF9FF"/>
+      <stop offset=".25" stop-color="#92DBFF" stop-opacity=".95"/>
+      <stop offset=".6" stop-color="#2B7AFF" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#134CF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="far" cx="15.3" cy="15.7" r="7.8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E2ECFF"/>
+      <stop offset=".24" stop-color="#79AFFF" stop-opacity=".96"/>
+      <stop offset=".64" stop-color="#345DFF" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#1338DF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fiber" cx="10" cy="10" r="8" gradientUnits="userSpaceOnUse">
+      <stop offset=".24" stop-color="#1746E6" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#317BFF" stop-opacity=".38"/>
+      <stop offset=".83" stop-color="#8DC8FF" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#F5FDFF"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="4" y1="4" x2="16" y2="16" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0FCFF"/>
+      <stop offset=".38" stop-color="#4F9BFF" stop-opacity=".35"/>
+      <stop offset=".6" stop-color="#4269FF" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#EAF3FF"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#disk)">
+    <circle cx="10" cy="10" r="8" fill="#071C45" fill-opacity=".72"/>
+    <circle cx="10" cy="10" r="8" fill="url(#near)"/>
+    <circle cx="10" cy="10" r="8" fill="url(#far)"/>
+    <path
+      d="M2.08 9.56Q5.4 9.72 8 9.8 M2.29 8.18Q4.8 8.8 8.37 9.45 M2.62 7.07Q5.7 8.02 8.57 9.21 M3.1 6.05Q6 7.55 8.55 8.97 M3.7 5.13Q6.3 7 8.25 8.55 M4.39 4.35Q6.8 6.9 8.77 8.72 M5.18 3.64Q7.1 6.9 8.94 8.66 M6.07 3.08Q7.35 6.25 9.1 8.22 M7.01 2.63Q8.2 6.45 9.32 8.5 M8.1 2.3Q8.8 6.7 9.47 8.6 M9.18 2.12Q9.35 5.9 9.75 8.05 M10.32 2.08Q10.18 5.6 10.1 7.44 M11.4 2.21Q10.8 5.2 10.5 7.55 M17.92 10.44Q14.6 10.28 12 10.2 M17.71 11.82Q15.2 11.2 11.63 10.55 M17.38 12.93Q14.3 11.98 11.43 10.79 M16.9 13.95Q14 12.45 11.45 11.03 M16.3 14.87Q13.7 13 11.75 11.45 M15.61 15.65Q13.2 13.1 11.23 11.28 M14.82 16.36Q12.9 13.1 11.06 11.34 M13.93 16.92Q12.65 13.75 10.9 11.78 M12.99 17.37Q11.8 13.55 10.68 11.5 M11.9 17.7Q11.2 13.3 10.53 11.4 M10.82 17.88Q10.65 14.1 10.25 11.95 M9.68 17.92Q9.82 14.4 9.9 12.56 M8.6 17.79Q9.2 14.8 9.5 12.45"
+      stroke="url(#fiber)" stroke-width=".34" stroke-linecap="round"/>
+  </g>
+  <circle cx="10" cy="10" r="7.63" stroke="url(#edge)" stroke-width=".65"/>
+</svg>
