@@ -1,35 +1,77 @@
-const aboutSection = document.querySelector("[data-about]");
+function getHeadingLines(heading) {
+  const range = document.createRange();
+  const lines = [];
+  let lineTop;
 
-if (aboutSection) {
-  const heading = aboutSection.querySelector("[data-company-heading]");
-  const headingArea = heading.parentElement;
-  const reducedAboutMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const narrowAboutViewport = window.matchMedia("(max-width: 900px)");
-  let aboutFrame;
+  for (const node of heading.childNodes) {
+    if (node.nodeType !== Node.TEXT_NODE) continue;
 
-  function updateAboutHeading() {
-    aboutFrame = undefined;
+    for (const word of node.data.matchAll(/\S+/g)) {
+      range.setStart(node, word.index);
+      range.setEnd(node, word.index + word[0].length);
+      const { top } = range.getBoundingClientRect();
 
-    if (reducedAboutMotion.matches) {
-      heading.style.removeProperty("--about-heading-offset");
+      if (top !== lineTop) {
+        lines.push([]);
+        lineTop = top;
+      }
+      lines.at(-1).push(word[0]);
+    }
+  }
+
+  return lines.map((words) => words.join(" "));
+}
+
+function revealCompanyHeading(heading) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
+
+  const originalContent = [...heading.childNodes];
+  let isAnimating = false;
+
+  function finish() {
+    observer.disconnect();
+    heading.classList.remove("is-awaiting-reveal");
+    if (isAnimating) heading.replaceChildren(...originalContent);
+    isAnimating = false;
+    reducedMotion.removeEventListener("change", finish);
+    window.removeEventListener("resize", finish);
+  }
+
+  const observer = new IntersectionObserver(async ([entry]) => {
+    if (entry.intersectionRatio < 0.2) return;
+    observer.disconnect();
+    await document.fonts.ready;
+    if (!heading.classList.contains("is-awaiting-reveal")) return;
+
+    const textLines = getHeadingLines(heading);
+    if (!textLines.length) {
+      finish();
       return;
     }
 
-    const section = aboutSection.getBoundingClientRect();
-    const start = narrowAboutViewport.matches ? window.innerHeight * 0.5 : 0;
-    const progress = Math.min(1, Math.max(0, (start - section.top) / (section.height * 0.4)));
-    const distance = Math.max(0,
-      headingArea.getBoundingClientRect().height - heading.getBoundingClientRect().height
-    );
-    heading.style.setProperty("--about-heading-offset", `${distance * progress}px`);
-  }
+    const content = document.createDocumentFragment();
+    const lineElements = textLines.map((text, index) => {
+      const line = document.createElement("span");
+      line.className = "about__heading-line";
+      line.style.setProperty("--heading-line-delay", `${index * 50}ms`);
+      line.textContent = text;
+      if (index) content.append(document.createElement("br"));
+      content.append(line);
+      return line;
+    });
 
-  function requestAboutHeadingUpdate() {
-    aboutFrame ??= requestAnimationFrame(updateAboutHeading);
-  }
+    lineElements.at(-1).addEventListener("animationend", finish, { once: true });
+    isAnimating = true;
+    window.addEventListener("resize", finish);
+    heading.replaceChildren(content);
+    heading.classList.remove("is-awaiting-reveal");
+  }, { threshold: 0.2 });
 
-  window.addEventListener("scroll", requestAboutHeadingUpdate, { passive: true });
-  window.addEventListener("resize", requestAboutHeadingUpdate);
-  reducedAboutMotion.addEventListener("change", requestAboutHeadingUpdate);
-  requestAboutHeadingUpdate();
+  reducedMotion.addEventListener("change", finish);
+  heading.classList.add("is-awaiting-reveal");
+  observer.observe(heading);
 }
+
+const companyHeading = document.querySelector("[data-company-heading]");
+if (companyHeading) revealCompanyHeading(companyHeading);
