@@ -319,7 +319,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   }
   .about__heading-area {
     width: calc(905 * var(--about-unit));
-    padding-block-end: calc(240 * var(--about-unit));
+    /* From the initial y = 70 to the final text bottom at y = 930. */
+    block-size: calc(860 * var(--about-unit));
+    padding-block-end: 0;
   }
   .about__heading { font-size: calc(48 * var(--about-unit)); }
   .about__visual {
@@ -335,7 +337,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about__heading-area { padding-block-end: 0; }
+  .about__heading-area { block-size: auto; padding-block-end: 0; }
   .about__heading { transform: none; }
 }
 
