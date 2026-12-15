@@ -37,6 +37,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body, h1, h2, p, figure, ol { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 button { font: inherit; }
 button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offset: 3px; }
 
