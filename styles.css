@@ -67,7 +67,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   text-decoration: none;
   white-space: nowrap;
 }
-.navigation a:hover { color: #fff; }
+.navigation a:is(:hover, :focus-visible) { color: #fff; }
 .navigation__action, .menu-toggle {
   border: 0;
   border-radius: 6px;
@@ -80,6 +80,42 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   color: #000;
   line-height: 1;
   white-space: nowrap;
+}
+.navigation__action:is(:hover, :focus-visible) { background: #252525; color: #fff; }
+.navigation__label { display: block; overflow: hidden; }
+.navigation__label-track { display: block; position: relative; }
+.navigation__label-copy { position: absolute; inset: 100% 0 auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .navigation a { transition: color 350ms ease, opacity 350ms ease; }
+  .navigation__label-track {
+    transition: transform 450ms cubic-bezier(.22, 1, .36, 1);
+    animation: header-label-in 560ms cubic-bezier(.22, 1, .36, 1) var(--label-delay, 80ms) both;
+  }
+  .navigation__primary a:last-child { --label-delay: 150ms; }
+  .navigation__links > a { --label-delay: 220ms; }
+  .navigation__action { --label-delay: 290ms; transition: background-color 450ms ease, color 350ms ease; }
+  .navigation :is(a, button):focus-visible .navigation__label-track {
+    animation: none;
+    transform: translateY(-100%);
+    transition-duration: 650ms;
+    transition-timing-function: cubic-bezier(.2, 1.18, .35, 1);
+  }
+  .navigation__links:has(a:focus-visible) a:not(:focus-visible) { opacity: .55; }
+
+  @media (hover: hover) {
+    .navigation :is(a, button):hover .navigation__label-track {
+      transform: translateY(-100%);
+      transition-duration: 650ms;
+      transition-timing-function: cubic-bezier(.2, 1.18, .35, 1);
+    }
+    .navigation__links:has(a:hover) a:not(:is(:hover, :focus-visible)) { opacity: .55; }
+  }
+}
+
+@keyframes header-label-in {
+  from { translate: 0 105%; }
+  to { translate: 0 0; }
 }
 
 @media (min-width: 901px) {
@@ -107,6 +143,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .navigation__primary a:last-child { min-width: calc(59 * var(--header-unit)); }
   .navigation a {
     font-size: max(12px, calc(14 * var(--header-unit)));
+  }
+  .navigation a :is(.navigation__label-track, .navigation__label-copy) {
     text-box: trim-both cap alphabetic;
   }
   .navigation__action {
@@ -114,6 +152,32 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     min-height: max(32px, calc(36 * var(--header-unit)));
     font-size: max(12px, calc(14 * var(--header-unit)));
   }
+}
+
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .navigation__action {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: transparent;
+  }
+  .navigation__action:is(:hover, :focus-visible) { background: transparent; }
+  .navigation__action::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: #fff;
+    transition: background-color 450ms ease;
+    animation: header-action-in 850ms cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .navigation__action:is(:hover, :focus-visible)::before { background: #252525; }
+  .navigation__action:focus-visible::before { animation: none; }
+}
+
+@keyframes header-action-in {
+  from { translate: 105% 0; }
+  to { translate: 0 0; }
 }
 
 .inner-page {
