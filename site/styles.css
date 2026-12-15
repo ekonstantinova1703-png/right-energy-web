@@ -333,7 +333,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     --hero-reveal-ease: cubic-bezier(.22, 1, .36, 1);
   }
   .hero__title-line {
-    animation: hero-line-in var(--hero-reveal-duration) var(--hero-reveal-ease) backwards;
+    animation: heading-line-in var(--hero-reveal-duration) var(--hero-reveal-ease) backwards;
   }
   .hero__title-line:nth-of-type(2) { animation-delay: 50ms; }
   .hero__title-line:nth-of-type(3) { animation-delay: 100ms; }
@@ -361,7 +361,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   }
 }
 
-@keyframes hero-line-in {
+@keyframes heading-line-in {
   from {
     opacity: 0;
     transform: translateY(105%);
@@ -413,7 +413,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   line-height: 1.05;
   letter-spacing: -.05em;
   text-box: trim-both cap alphabetic;
-  transform: translateY(var(--about-heading-offset, 0px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about__heading.is-awaiting-reveal { opacity: 0; }
+  .about__heading-line {
+    display: inline-block;
+    max-width: 100%;
+    animation: heading-line-in 550ms cubic-bezier(.22, 1, .36, 1) var(--heading-line-delay) backwards;
+  }
 }
 
 .about__visual {
@@ -450,8 +458,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   }
   .about__heading-area {
     width: calc(905 * var(--about-unit));
-    /* From the initial y = 70 to the final text bottom at y = 930. */
-    block-size: calc(860 * var(--about-unit));
     padding-block-end: 0;
   }
   .about__heading { font-size: calc(48 * var(--about-unit)); }
@@ -467,9 +473,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .about__heading-area { block-size: auto; padding-block-end: 0; }
-  .about__heading { transform: none; }
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .about__heading-line {
+    animation-duration: 1.2s;
+    animation-timing-function: cubic-bezier(.16, 1, .3, 1);
+  }
 }
 
 .image-feature {
