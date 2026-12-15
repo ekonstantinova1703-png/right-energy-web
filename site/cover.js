@@ -26,8 +26,9 @@ function startCarousel(slides, frames, progressForSlide, viewport) {
 
     if (reducedMotion.matches) return;
 
-    progress = progressForSlide(slides[index]).animate(
-      [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+    const progressElement = progressForSlide?.(slides[index]);
+    progress = (progressElement ?? viewport).animate(
+      progressElement ? [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }] : [],
       { duration: slideDuration, fill: "forwards" }
     );
     progress.onfinish = () => showSlide((index + 1) % slides.length);
@@ -70,5 +71,15 @@ if (catalogCarousel) {
     catalogCarousel.querySelectorAll("[data-catalog-frame]"),
     () => progressBar,
     catalogCarousel.querySelector(".catalog-slider__viewport")
+  );
+}
+
+const testimonialCarousel = document.querySelector("[data-testimonial-carousel]");
+if (testimonialCarousel) {
+  startCarousel(
+    testimonialCarousel.querySelectorAll("[data-testimonial-slide]"),
+    testimonialCarousel.querySelectorAll("[data-testimonial-frame]"),
+    null,
+    testimonialCarousel.querySelector(".testimonials__viewport")
   );
 }
