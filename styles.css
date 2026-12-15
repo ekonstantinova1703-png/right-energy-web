@@ -64,7 +64,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   text-decoration: none;
   white-space: nowrap;
 }
-.navigation a:hover { color: #fff; text-decoration: underline; }
+.navigation a:hover { color: #fff; }
 .navigation__action, .menu-toggle {
   border: 0;
   border-radius: 6px;
