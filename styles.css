@@ -61,13 +61,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   font: 500 14px/1.15 "Exo 2", Arial, sans-serif;
   text-transform: uppercase;
 }
-.navigation a {
+.navigation__links a {
   color: #d3d8df;
   letter-spacing: -.01em;
   text-decoration: none;
   white-space: nowrap;
 }
-.navigation a:is(:hover, :focus-visible) { color: #fff; }
+.navigation__links a:is(:hover, :focus-visible) { color: #fff; text-decoration: none; }
+.navigation__links:has(a:focus-visible) a:not(:focus-visible) { opacity: .38; }
+@media (hover: hover) {
+  .navigation__links:has(a:hover) a:not(:is(:hover, :focus-visible)) { opacity: .38; }
+}
 .navigation__action, .menu-toggle {
   border: 0;
   border-radius: 6px;
@@ -78,16 +82,22 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   padding: 0;
   background: #fff;
   color: #000;
-  line-height: 1;
   white-space: nowrap;
 }
 .navigation__action:is(:hover, :focus-visible) { background: #252525; color: #fff; }
-.navigation__label { display: block; overflow: hidden; }
+.navigation__label {
+  display: block;
+  overflow: hidden;
+  margin-inline: -.15em;
+  padding-inline: .15em;
+  line-height: 1.55;
+}
+.navigation__action .navigation__label { margin-inline: 0; }
 .navigation__label-track { display: block; position: relative; }
 .navigation__label-copy { position: absolute; inset: 100% 0 auto; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .navigation a { transition: color 350ms ease, opacity 350ms ease; }
+  .navigation__links a { transition: color 350ms ease, opacity 350ms ease; }
   .navigation__label-track {
     transition: transform 450ms cubic-bezier(.22, 1, .36, 1);
     animation: header-label-in 560ms cubic-bezier(.22, 1, .36, 1) var(--label-delay, 80ms) both;
@@ -99,17 +109,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     animation: none;
     transform: translateY(-100%);
     transition-duration: 650ms;
-    transition-timing-function: cubic-bezier(.2, 1.18, .35, 1);
+    transition-timing-function: cubic-bezier(.2, 1, .35, 1);
   }
-  .navigation__links:has(a:focus-visible) a:not(:focus-visible) { opacity: .55; }
 
   @media (hover: hover) {
     .navigation :is(a, button):hover .navigation__label-track {
       transform: translateY(-100%);
       transition-duration: 650ms;
-      transition-timing-function: cubic-bezier(.2, 1.18, .35, 1);
+      transition-timing-function: cubic-bezier(.2, 1, .35, 1);
     }
-    .navigation__links:has(a:hover) a:not(:is(:hover, :focus-visible)) { opacity: .55; }
   }
 }
 
@@ -136,16 +144,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     justify-content: space-between;
     align-items: flex-start;
     width: max(212px, calc(462 * var(--header-unit)));
-    padding-block-start: max(8px, calc(13 * var(--header-unit)));
+    padding-block-start: max(4px, calc(7 * var(--header-unit)));
   }
   .navigation__primary { gap: max(10px, calc(20 * var(--header-unit))); }
   .navigation__primary a:first-child { min-width: calc(89 * var(--header-unit)); }
   .navigation__primary a:last-child { min-width: calc(59 * var(--header-unit)); }
   .navigation a {
     font-size: max(12px, calc(14 * var(--header-unit)));
-  }
-  .navigation a :is(.navigation__label-track, .navigation__label-copy) {
-    text-box: trim-both cap alphabetic;
   }
   .navigation__action {
     width: max(124px, calc(140 * var(--header-unit)));
