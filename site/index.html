@@ -5,51 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Райт Энергия — источники бесперебойного питания, батарейные решения и инженерная поддержка.">
     <title>Райт Энергия</title>
-    <link rel="stylesheet" href="styles.css?v=header-hover">
+    <link rel="stylesheet" href="styles.css?v=cover-handoff">
     <script src="main.js?v=header-layout" defer></script>
+    <script src="cover.js" defer></script>
     <script src="vendor/gsap-3.15.1.min.js" defer></script>
     <script src="vendor/gsap-custom-ease-3.15.1.min.js" defer></script>
     <script src="eclipse.js?v=eclipse-glow" defer></script>
   </head>
   <body>
-    <header class="site-header" data-node-id="1055:942">
-      <a class="brand" href="#home">
-        <img src="assets/header-logo.svg" width="85" height="50" alt="Райт Энергия — на главную">
-      </a>
-      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Меню</button>
-      <div class="navigation" id="navigation">
-        <nav class="navigation__links" aria-label="Основная навигация">
-          <div class="navigation__primary">
-            <a href="about.html" data-node-id="1055:974">О компании</a>
-            <a href="catalog.html" data-node-id="1055:975">Каталог</a>
-          </div>
-          <a href="contacts.html" data-node-id="1055:964">Контакты</a>
-        </nav>
-        <button class="navigation__action" type="button" data-preview="Подобрать ИБП" data-node-id="1055:969">Подобрать ИБП</button>
-      </div>
-    </header>
-
     <main id="home">
-      <section class="hero" aria-labelledby="hero-title" data-node-id="361:2">
-        <picture>
-          <source type="image/webp"
-            srcset="assets/hero-1200.webp 1200w, assets/hero-2400.webp 2400w, assets/hero-3600.webp 3600w, assets/hero-4800.webp 4800w"
-            sizes="(max-width: 900px) max(100vw, 1140px), 113.34vw">
-          <img class="hero__background" src="assets/hero.png" alt="" fetchpriority="high">
-        </picture>
-        <div class="hero__layout">
-          <div class="hero__content">
-            <h1 id="hero-title">Источники<br>бесперебойного<br>питания</h1>
-            <div class="hero__intro">
-              <p class="hero__brand">[Райт Энергия]</p>
-              <p class="hero__description">Онлайн-ИБП двойного преобразования, батарейные решения и инженерная поддержка. Начните с объекта, который нужно защитить: подбор учтёт нагрузку, фазность и требуемое время автономии.</p>
-            </div>
+      <section class="hero" aria-labelledby="hero-title" data-node-id="1057:942" data-cover>
+        <header class="site-header" role="banner" data-node-id="1055:942">
+          <a class="brand" href="#home">
+            <img src="assets/header-logo.svg" width="85" height="50" alt="Райт Энергия — на главную">
+          </a>
+          <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Меню</button>
+          <div class="navigation" id="navigation">
+            <nav class="navigation__links" aria-label="Основная навигация">
+              <div class="navigation__primary">
+                <a href="about.html" data-node-id="1055:974">О компании</a>
+                <a href="catalog.html" data-node-id="1055:975">Каталог</a>
+              </div>
+              <a href="contacts.html" data-node-id="1055:964">Контакты</a>
+            </nav>
+            <button class="navigation__action" type="button" data-preview="Подобрать ИБП" data-node-id="1055:969">Подобрать ИБП</button>
           </div>
-          <ol class="hero__series" aria-label="Серии оборудования">
-            <li aria-current="true"><div class="hero__series-label"><span>[01]</span> <span>Серия ПТ0454</span></div></li>
-            <li><div class="hero__series-label"><span>[02]</span> <span>Серия ПТ0454</span></div></li>
-            <li><div class="hero__series-label"><span>[03]</span> <span>Серия ПТ0454</span></div></li>
-            <li><div class="hero__series-label"><span>[04]</span> <span>Серия ПТ0454</span></div></li>
+        </header>
+        <div class="hero__media" aria-hidden="true" data-node-id="1057:943">
+          <div class="hero__frame is-current" data-cover-frame></div>
+          <div class="hero__frame" data-cover-frame></div>
+          <div class="hero__frame" data-cover-frame></div>
+          <div class="hero__frame" data-cover-frame></div>
+        </div>
+        <div class="hero__layout">
+          <h1 id="hero-title" data-node-id="1057:944">Источники<br>бесперебойного<br>питания</h1>
+          <ol class="hero__timeline" aria-label="Слайды обложки" data-node-id="1057:945">
+            <li><button class="hero__slide" type="button" aria-current="true" data-cover-slide data-node-id="1057:946">
+              <span class="hero__slide-label"><span aria-hidden="true">[01]</span> <span>Серверы и ЦОД</span></span>
+              <span class="hero__slide-track" aria-hidden="true"><span class="hero__slide-progress"></span></span>
+            </button></li>
+            <li><button class="hero__slide" type="button" data-cover-slide data-node-id="1057:952">
+              <span class="hero__slide-label"><span aria-hidden="true">[02]</span> <span>Связь и телеком</span></span>
+              <span class="hero__slide-track" aria-hidden="true"><span class="hero__slide-progress"></span></span>
+            </button></li>
+            <li><button class="hero__slide" type="button" data-cover-slide data-node-id="1057:958">
+              <span class="hero__slide-label"><span aria-hidden="true">[03]</span> <span>Промышленность</span></span>
+              <span class="hero__slide-track" aria-hidden="true"><span class="hero__slide-progress"></span></span>
+            </button></li>
+            <li><button class="hero__slide" type="button" data-cover-slide data-node-id="1057:964">
+              <span class="hero__slide-label"><span aria-hidden="true">[04]</span> <span>Медицина</span></span>
+              <span class="hero__slide-track" aria-hidden="true"><span class="hero__slide-progress"></span></span>
+            </button></li>
           </ol>
         </div>
       </section>
