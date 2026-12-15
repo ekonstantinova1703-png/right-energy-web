@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Райт Энергия — источники бесперебойного питания, батарейные решения и инженерная поддержка.">
     <title>Райт Энергия</title>
-    <link rel="stylesheet" href="styles.css?v=completed-projects">
+    <link rel="stylesheet" href="styles.css?v=catalog-slider">
     <script src="main.js?v=about-handoff" defer></script>
-    <script src="cover.js" defer></script>
+    <script src="cover.js?v=catalog-slider" defer></script>
     <script src="about.js?v=heading-end" defer></script>
     <script src="about-image.js" defer></script>
+    <script src="projects.js" defer></script>
   </head>
   <body>
     <main id="home">
@@ -126,6 +127,33 @@
           </div>
           <div class="completed-projects__rule completed-projects__rule--end" aria-hidden="true">
             <img src="assets/projects/section-divider.svg" width="1820" height="1" alt="">
+          </div>
+        </div>
+      </section>
+      <section class="catalog-feature" id="catalog-slider" aria-labelledby="catalog-slider-title" data-node-id="1063:943">
+        <div class="catalog-feature__layout">
+          <div class="catalog-feature__intro">
+            <div class="catalog-feature__copy">
+              <h2 id="catalog-slider-title" data-node-id="1063:945">Каталог</h2>
+              <p data-node-id="1063:944">Онлайн-ИБП двойного преобразования, батарейные решения и инженерная поддержка.</p>
+            </div>
+            <a class="catalog-feature__link" href="catalog.html" data-node-id="1063:946">Смотреть каталог</a>
+          </div>
+          <div class="catalog-slider" data-catalog-carousel data-node-id="1063:959">
+            <div class="catalog-slider__thumbnails" role="group" aria-label="Слайды каталога" data-node-id="1063:960">
+              <button type="button" class="catalog-slider__thumbnail" data-catalog-slide aria-label="Слайд 1" aria-current="true" data-node-id="1063:961"><span>01</span></button>
+              <button type="button" class="catalog-slider__thumbnail" data-catalog-slide aria-label="Слайд 2" data-node-id="1063:962"><span>02</span></button>
+              <button type="button" class="catalog-slider__thumbnail" data-catalog-slide aria-label="Слайд 3" data-node-id="1063:963"><span>03</span></button>
+            </div>
+            <div class="catalog-slider__viewport" data-node-id="1063:964">
+              <img class="catalog-slider__placeholder" src="assets/catalog-slide-placeholder.svg" width="910" height="861" alt="">
+              <div class="catalog-slider__frame is-current" data-catalog-frame></div>
+              <div class="catalog-slider__frame" data-catalog-frame></div>
+              <div class="catalog-slider__frame" data-catalog-frame></div>
+              <div class="catalog-slider__progress-track" aria-hidden="true" data-node-id="1063:956">
+                <span class="catalog-slider__progress"></span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

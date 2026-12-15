@@ -1,12 +1,14 @@
-const cover = document.querySelector("[data-cover]");
-
-if (cover) {
-  const slides = Array.from(cover.querySelectorAll("[data-cover-slide]"));
-  const frames = Array.from(cover.querySelectorAll("[data-cover-frame]"));
+function startCarousel(slides, frames, progressForSlide, viewport) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const slideDuration = 6000;
+  let visible = !viewport;
   let activeIndex = 0;
   let progress;
+
+  function syncPlayback() {
+    if (document.hidden || !visible) progress?.pause();
+    else progress?.play();
+  }
 
   function showSlide(index) {
     progress?.cancel();
@@ -24,21 +26,49 @@ if (cover) {
 
     if (reducedMotion.matches) return;
 
-    progress = slides[index].querySelector(".hero__slide-progress").animate(
+    progress = progressForSlide(slides[index]).animate(
       [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
       { duration: slideDuration, fill: "forwards" }
     );
     progress.onfinish = () => showSlide((index + 1) % slides.length);
-    if (document.hidden) progress.pause();
+    syncPlayback();
   }
 
   slides.forEach((slide, index) => {
     slide.addEventListener("click", () => showSlide(index));
   });
   reducedMotion.addEventListener("change", () => showSlide(activeIndex));
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) progress?.pause();
-    else progress?.play();
-  });
+  document.addEventListener("visibilitychange", syncPlayback);
+  if (viewport) {
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncPlayback();
+      });
+      observer.observe(viewport);
+    } else {
+      visible = true;
+    }
+  }
   showSlide(0);
+}
+
+const cover = document.querySelector("[data-cover]");
+if (cover) {
+  startCarousel(
+    cover.querySelectorAll("[data-cover-slide]"),
+    cover.querySelectorAll("[data-cover-frame]"),
+    (slide) => slide.querySelector(".hero__slide-progress")
+  );
+}
+
+const catalogCarousel = document.querySelector("[data-catalog-carousel]");
+if (catalogCarousel) {
+  const progressBar = catalogCarousel.querySelector(".catalog-slider__progress");
+  startCarousel(
+    catalogCarousel.querySelectorAll("[data-catalog-slide]"),
+    catalogCarousel.querySelectorAll("[data-catalog-frame]"),
+    () => progressBar,
+    catalogCarousel.querySelector(".catalog-slider__viewport")
+  );
 }
