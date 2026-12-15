@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Райт Энергия — источники бесперебойного питания, батарейные решения и инженерная поддержка.">
     <title>Райт Энергия</title>
-    <link rel="stylesheet" href="styles.css?v=testimonials">
+    <link rel="stylesheet" href="styles.css?v=footer">
     <script src="main.js?v=about-handoff" defer></script>
     <script src="cover.js?v=testimonials" defer></script>
     <script src="about.js?v=heading-end" defer></script>
@@ -13,6 +13,7 @@
     <script src="projects.js" defer></script>
     <script src="project-list.js" defer></script>
     <script src="licenses.js" defer></script>
+    <script src="footer.js" defer></script>
   </head>
   <body>
     <main id="home">
@@ -315,12 +316,62 @@
       </section>
     </main>
 
+    <footer class="site-footer" id="footer" data-node-id="1081:945">
+      <div class="site-footer__layout">
+        <div class="site-footer__brand-row" data-node-id="1081:948">
+          <a href="#home" aria-label="Райт Энергия — на главную">
+            <img class="site-footer__brand" src="assets/footer/brand.svg" width="112" height="66" alt="" data-node-id="1081:949">
+          </a>
+          <span class="site-footer__marker" aria-hidden="true" data-node-id="1081:970"></span>
+        </div>
+        <section class="site-footer__cta" aria-labelledby="footer-title" data-node-id="1081:971">
+          <h2 id="footer-title" data-node-id="1081:974">Подберите решение <br class="site-footer__break">под ваш объект</h2>
+          <p data-node-id="1081:976">Берём на себя расчёт автономии, подбор конфигураций <br class="site-footer__break">и техническую документацию — вы фоку</p>
+          <button class="site-footer__action" type="button" aria-haspopup="dialog" aria-controls="ups-form-dialog" data-node-id="1081:978">Подобрать ИБП</button>
+        </section>
+        <div class="site-footer__details" data-node-id="1081:980">
+          <div class="site-footer__legal" data-node-id="1081:981">
+            <p data-node-id="1081:983">© 2026 ООО «Райт Энергия»</p>
+            <p data-node-id="1081:984"><span>ИНН</span> 4706086920</p>
+            <p data-node-id="1081:987"><span>КПП</span> 470601001</p>
+            <button type="button" class="site-footer__link site-footer__privacy" data-preview="Конфиденциальность" data-node-id="1081:990">Конфиденциальность</button>
+          </div>
+          <nav class="site-footer__nav" aria-label="Навигация в подвале" data-node-id="1081:993">
+            <p data-node-id="1081:995">Санкт-Петербург</p>
+            <div class="site-footer__links">
+              <a class="site-footer__link" href="about.html" data-node-id="1081:998">О компании</a>
+              <a class="site-footer__link" href="catalog.html" data-node-id="1081:999">Каталог</a>
+            </div>
+            <div class="site-footer__links">
+              <a class="site-footer__link" href="contacts.html" data-node-id="1081:1001">Контакты</a>
+              <button type="button" class="site-footer__link" data-preview="Каталог PDF" data-node-id="1081:1002">Каталог&nbsp; PDF</button>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
     <dialog class="preview-dialog" aria-labelledby="preview-title">
       <form method="dialog">
         <button class="preview-dialog__close" type="submit" aria-label="Закрыть" autofocus>×</button>
       </form>
       <h2 id="preview-title"></h2>
       <p class="preview-dialog__message">Этот раздел пока готовится.</p>
+    </dialog>
+
+    <dialog class="ups-dialog" id="ups-form-dialog" aria-labelledby="ups-form-title">
+      <form method="dialog">
+        <button class="preview-dialog__close" type="submit" aria-label="Закрыть" autofocus>×</button>
+      </form>
+      <h2 id="ups-form-title">Подобрать ИБП</h2>
+      <p>Демонстрационная форма. Данные не отправляются.</p>
+      <form class="ups-dialog__form" method="dialog">
+        <label>Имя <input name="name" autocomplete="name" required></label>
+        <label>Электронная почта <input type="email" name="email" autocomplete="email" required></label>
+        <label>Задача <textarea name="project" rows="3"></textarea></label>
+        <button type="submit">Проверить форму</button>
+        <p role="status"></p>
+      </form>
     </dialog>
   </body>
 </html>
