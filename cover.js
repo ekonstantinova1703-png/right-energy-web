@@ -54,8 +54,42 @@ function startCarousel(slides, frames, progressForSlide, viewport) {
   showSlide(0);
 }
 
+function startCoverParallax(cover) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let frame;
+  let previousOffset;
+  let previousProgress;
+
+  function update() {
+    frame = undefined;
+    const bounds = cover.getBoundingClientRect();
+    const distance = Math.min(bounds.height, Math.max(0, -bounds.top));
+    const offset = reducedMotion.matches ? 0 : distance * 0.4;
+    const progress = reducedMotion.matches || !bounds.height ? 0 : distance / bounds.height;
+
+    if (offset !== previousOffset) {
+      cover.style.setProperty("--hero-parallax-offset", `${offset}px`);
+      previousOffset = offset;
+    }
+    if (progress !== previousProgress) {
+      cover.style.setProperty("--hero-title-scale", 1 - progress * 0.2);
+      previousProgress = progress;
+    }
+  }
+
+  function scheduleUpdate() {
+    frame ??= requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  reducedMotion.addEventListener("change", scheduleUpdate);
+  scheduleUpdate();
+}
+
 const cover = document.querySelector("[data-cover]");
 if (cover) {
+  startCoverParallax(cover);
   startCarousel(
     cover.querySelectorAll("[data-cover-slide]"),
     cover.querySelectorAll("[data-cover-frame]"),

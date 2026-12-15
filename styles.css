@@ -243,6 +243,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   letter-spacing: -.04em;
   text-box: trim-both cap alphabetic;
 }
+.hero__title-line { display: inline-block; }
 
 .hero__timeline {
   --timeline-color: #e4e9f1;
@@ -324,6 +325,64 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 @media (prefers-reduced-motion: reduce) {
   .hero__frame { transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero {
+    --hero-reveal-duration: 550ms;
+    --hero-reveal-ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  .hero__title-line {
+    animation: hero-line-in var(--hero-reveal-duration) var(--hero-reveal-ease) backwards;
+  }
+  .hero__title-line:nth-of-type(2) { animation-delay: 50ms; }
+  .hero__title-line:nth-of-type(3) { animation-delay: 100ms; }
+  .hero__frame > :is(picture, img, video) { translate: 0 var(--hero-parallax-offset, 0px); }
+  .hero__frame :is(img, video) {
+    animation: hero-media-in 3s cubic-bezier(.25, .6, .35, 1) backwards;
+  }
+  .hero__timeline li {
+    animation: hero-timeline-in 650ms var(--hero-reveal-ease) var(--hero-timeline-delay, 280ms) backwards;
+  }
+  .hero__timeline li:focus-within { opacity: 1 !important; clip-path: none !important; }
+  .hero__timeline li:nth-child(2) { --hero-timeline-delay: 330ms; }
+  .hero__timeline li:nth-child(3) { --hero-timeline-delay: 380ms; }
+  .hero__timeline li:nth-child(4) { --hero-timeline-delay: 430ms; }
+
+  @media (min-width: 901px) {
+    .hero {
+      --hero-reveal-duration: 1.2s;
+      --hero-reveal-ease: cubic-bezier(.16, 1, .3, 1);
+    }
+    .hero h1 {
+      transform: translateY(var(--hero-parallax-offset, 0px)) scale(var(--hero-title-scale, 1));
+      transform-origin: left top;
+    }
+  }
+}
+
+@keyframes hero-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+    clip-path: inset(-.15em -.15em 100%);
+  }
+  15% { opacity: 1; }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(-.15em);
+  }
+}
+
+@keyframes hero-media-in {
+  from { scale: 1.1; }
+  to { scale: 1; }
+}
+
+@keyframes hero-timeline-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
 }
 
 .about {
