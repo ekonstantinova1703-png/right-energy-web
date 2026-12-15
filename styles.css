@@ -164,7 +164,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 }
 .hero__frame img, .hero__frame video { object-fit: cover; }
 
-.hero h1 {
+.hero h1, .image-divider h2 {
   font-size: clamp(30px, 8.6vw, 60px);
   font-weight: 600;
   line-height: .9;
@@ -846,6 +846,44 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     width: calc(259 * var(--list-unit));
     margin: 0;
     transform: translateY(-50%);
+  }
+}
+
+.image-divider {
+  display: flow-root;
+  container-type: inline-size;
+  max-inline-size: 1920px;
+  margin-inline: auto;
+  background: #fff;
+}
+
+.image-divider__panel {
+  --divider-unit: calc(100cqw / 1920);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  min-height: max(360px, calc(1080 * var(--divider-unit)));
+  margin-block-start: max(72px, calc(300 * var(--divider-unit)));
+  padding: 32px var(--gutter) max(32px, calc(70 * var(--divider-unit)));
+  color: #fff;
+}
+
+.image-divider__background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #d9d9d9;
+}
+
+@media (min-width: 901px) {
+  .image-divider__panel {
+    padding: calc(60 * var(--divider-unit)) calc(50 * var(--divider-unit)) calc(70 * var(--divider-unit));
+  }
+  .image-divider h2 {
+    width: calc(998 * var(--divider-unit));
+    font-size: calc(60 * var(--divider-unit));
   }
 }
 
