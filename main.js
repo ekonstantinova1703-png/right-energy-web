@@ -3,8 +3,6 @@ const navigation = document.querySelector(".navigation");
 const mobileViewport = window.matchMedia("(max-width: 900px)");
 const dialog = document.querySelector(".preview-dialog");
 const dialogTitle = dialog.querySelector("#preview-title");
-const dialogMessage = dialog.querySelector(".preview-dialog__message");
-const dialogImage = dialog.querySelector(".preview-dialog__image");
 
 function setMenuOpen(open) {
   menuToggle.setAttribute("aria-expanded", String(open));
@@ -31,12 +29,7 @@ document.addEventListener("keydown", (event) => {
 
 for (const trigger of document.querySelectorAll("[data-preview]")) {
   trigger.addEventListener("click", () => {
-    const opensCase = trigger.hasAttribute("data-case");
     dialogTitle.textContent = trigger.dataset.preview;
-    dialogMessage.textContent = opensCase
-      ? "Подробности кейса пока готовятся."
-      : "Этот раздел пока готовится.";
-    dialogImage.hidden = !opensCase;
     dialog.showModal();
   });
 }
