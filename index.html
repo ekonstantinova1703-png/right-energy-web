@@ -5,27 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Райт Энергия — источники бесперебойного питания, батарейные решения и инженерная поддержка.">
     <title>Райт Энергия</title>
-    <link rel="stylesheet" href="styles.css?v=eclipse-glow">
+    <link rel="stylesheet" href="styles.css?v=header-handoff">
     <script src="main.js?v=header-layout" defer></script>
     <script src="vendor/gsap-3.15.1.min.js" defer></script>
     <script src="vendor/gsap-custom-ease-3.15.1.min.js" defer></script>
     <script src="eclipse.js?v=eclipse-glow" defer></script>
   </head>
   <body>
-    <header class="site-header" data-node-id="361:22">
+    <header class="site-header" data-node-id="1055:942">
       <a class="brand" href="#home">
-        <img src="assets/logo.svg" alt="Райт Энергия — на главную">
+        <img src="assets/header-logo.svg" width="85" height="50" alt="Райт Энергия — на главную">
       </a>
       <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Меню</button>
-      <nav class="navigation" id="navigation" aria-label="Основная навигация">
-        <div class="navigation__links">
-          <button type="button" data-preview="Каталог">Каталог</button>
-          <button type="button" data-preview="Решения">Решения</button>
-          <button type="button" data-preview="Дилерам">Дилерам</button>
-          <button type="button" data-preview="Контакты">Контакты</button>
-        </div>
-        <button class="navigation__contact" type="button" data-preview="Связаться">Связаться</button>
-      </nav>
+      <div class="navigation" id="navigation">
+        <nav class="navigation__links" aria-label="Основная навигация">
+          <div class="navigation__primary">
+            <a href="about.html" data-node-id="1055:974">О компании</a>
+            <a href="catalog.html" data-node-id="1055:975">Каталог</a>
+          </div>
+          <a href="contacts.html" data-node-id="1055:964">Контакты</a>
+        </nav>
+        <button class="navigation__action" type="button" data-preview="Подобрать ИБП" data-node-id="1055:969">Подобрать ИБП</button>
+      </div>
     </header>
 
     <main id="home">
