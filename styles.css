@@ -402,9 +402,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   padding: 48px var(--gutter);
 }
 
-.about__heading-area {
-  padding-block-end: 36px;
-}
+.about__heading-area { width: 100%; }
 
 .about__heading {
   font-size: clamp(26px, 5vw, 36px);
@@ -429,6 +427,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   flex-direction: column;
   align-items: end;
   align-self: flex-end;
+  order: -1;
   gap: 16px;
   width: min(253px, 100%);
 }
@@ -454,15 +453,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     --about-unit: calc(100cqw / 1920);
     flex-direction: row;
     min-height: calc(1000 * var(--about-unit));
-    padding: calc(70 * var(--about-unit)) calc(50 * var(--about-unit)) 0;
+    padding: calc(70 * var(--about-unit)) calc(50 * var(--about-unit));
   }
   .about__heading-area {
+    align-self: flex-end;
     width: calc(905 * var(--about-unit));
-    padding-block-end: 0;
   }
   .about__heading { font-size: calc(48 * var(--about-unit)); }
   .about__visual {
     align-self: flex-start;
+    order: 0;
     gap: calc(20 * var(--about-unit));
     width: calc(253 * var(--about-unit));
   }
