@@ -80,7 +80,8 @@ if (!reducedProjectMotion.matches && "IntersectionObserver" in window) {
   const elements = document.querySelectorAll(
     ".completed-projects h2, .completed-projects__label, .completed-projects__stat-label, " +
     ".completed-projects__rule, .completed-projects__number, .catalog-categories h2, " +
-    ".catalog-categories__divider, .catalog-categories__link"
+    ".catalog-categories__divider, .catalog-categories__link, .project-list h2, " +
+    ".project-list__table-end, .project-list tbody tr"
   );
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
