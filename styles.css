@@ -904,6 +904,24 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   transform: scaleX(0);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-slider__viewport {
+    --catalog-track-height: calc(2px / var(--catalog-frame-scale, 1));
+    scale: var(--catalog-frame-scale, 1);
+    transform-origin: left top;
+  }
+  .catalog-slider__thumbnails {
+    scale: var(--catalog-thumbnails-scale, 1);
+    transform-origin: left top;
+    transition: scale 160ms ease-out;
+  }
+  .catalog-slider__thumbnails[data-catalog-stacking] { scale: 1; }
+
+  @media (min-width: 901px) {
+    .catalog-slider__thumbnails { transform-origin: right top; }
+  }
+}
+
 @media (min-width: 901px) {
   .catalog-feature__layout {
     --catalog-unit: calc(100cqw / 1920);
