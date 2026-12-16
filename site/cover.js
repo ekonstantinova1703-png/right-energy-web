@@ -1,4 +1,4 @@
-function startCarousel(slides, frames, progressForSlide, viewport, onChange) {
+function startCarousel(slides, frames, progressForSlide, viewport) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const slideDuration = 6000;
   let visible = !viewport;
@@ -13,7 +13,6 @@ function startCarousel(slides, frames, progressForSlide, viewport, onChange) {
   function showSlide(index) {
     progress?.cancel();
     progress = undefined;
-    const previousIndex = activeIndex;
     activeIndex = index;
 
     slides.forEach((slide, position) => {
@@ -25,7 +24,6 @@ function startCarousel(slides, frames, progressForSlide, viewport, onChange) {
       frames[position].classList.toggle("is-current", position === index);
     });
 
-    if (index !== previousIndex) onChange?.(index, previousIndex);
     if (reducedMotion.matches) return;
 
     const progressElement = progressForSlide?.(slides[index]);

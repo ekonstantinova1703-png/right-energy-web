@@ -74,12 +74,12 @@ function animateProjectCount(number, reducedMotion) {
   requestAnimationFrame(tick);
 }
 
-const projects = document.querySelector(".completed-projects");
 const reducedProjectMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-if (projects && !reducedProjectMotion.matches && "IntersectionObserver" in window) {
-  const elements = projects.querySelectorAll(
-    "h2, .completed-projects__label, .completed-projects__stat-label, .completed-projects__rule, .completed-projects__number"
+if (!reducedProjectMotion.matches && "IntersectionObserver" in window) {
+  const elements = document.querySelectorAll(
+    ".completed-projects h2, .completed-projects__label, .completed-projects__stat-label, " +
+    ".completed-projects__rule, .completed-projects__number, .catalog-categories h2, .catalog-categories__divider"
   );
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
