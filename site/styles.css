@@ -107,7 +107,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .navigation__primary a:last-child { --label-delay: 150ms; }
   .navigation__links > a { --label-delay: 220ms; }
   .navigation__action { --label-delay: 290ms; transition: background-color 450ms ease, color 350ms ease; }
-  .navigation :is(a, button):focus-visible .navigation__label-track {
+  :is(.navigation :is(a, button), .catalog-categories__link):focus-visible .navigation__label-track {
     animation: none;
     transform: translateY(-100%);
     transition-duration: 650ms;
@@ -115,7 +115,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   }
 
   @media (hover: hover) {
-    .navigation :is(a, button):hover .navigation__label-track {
+    :is(.navigation :is(a, button), .catalog-categories__link):hover .navigation__label-track {
       transform: translateY(-100%);
       transition-duration: 650ms;
       transition-timing-function: cubic-bezier(.2, 1, .35, 1);
@@ -833,7 +833,38 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   text-transform: uppercase;
   white-space: nowrap;
 }
-.catalog-categories__link:hover { background: #f1f1f1; }
+.catalog-categories__link:is(:hover, :focus-visible) { background: #252525; color: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-categories__link {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    transition: color 350ms ease;
+  }
+  .catalog-categories__link:is(:hover, :focus-visible) { background: transparent; }
+  .catalog-categories__link::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px #000;
+    background: #fff;
+    transition: background-color 450ms ease;
+  }
+  .catalog-categories__link:is(:hover, :focus-visible)::before { background: #252525; }
+  .catalog-categories__link[data-project-motion="waiting"]:not(:focus-visible) { opacity: 0; }
+  .catalog-categories__link[data-project-motion="visible"]::before {
+    animation: header-action-in 850ms cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .catalog-categories__link[data-project-motion="visible"]:not(:focus-visible) .navigation__label-track {
+    animation: header-label-in 560ms cubic-bezier(.22, 1, .36, 1) 290ms both;
+  }
+  .catalog-categories__link[data-project-motion="visible"]:focus-visible::before { animation: none; }
+}
 .catalog-categories__photo { display: block; width: min(100%, 255px); height: auto; }
 .catalog-categories__preview {
   aspect-ratio: 910 / 650;
