@@ -100,12 +100,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .navigation__links a { transition: color 350ms ease, opacity 350ms ease; }
   .navigation__label-track {
     transition: transform 450ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .navigation .navigation__label-track {
     animation: header-label-in 560ms cubic-bezier(.22, 1, .36, 1) var(--label-delay, 80ms) both;
   }
   .navigation__primary a:last-child { --label-delay: 150ms; }
   .navigation__links > a { --label-delay: 220ms; }
   .navigation__action { --label-delay: 290ms; transition: background-color 450ms ease, color 350ms ease; }
-  .navigation :is(a, button):focus-visible .navigation__label-track {
+  :is(.navigation :is(a, button), .catalog-feature__link):focus-visible .navigation__label-track {
     animation: none;
     transform: translateY(-100%);
     transition-duration: 650ms;
@@ -113,7 +115,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   }
 
   @media (hover: hover) {
-    .navigation :is(a, button):hover .navigation__label-track {
+    :is(.navigation :is(a, button), .catalog-feature__link):hover .navigation__label-track {
       transform: translateY(-100%);
       transition-duration: 650ms;
       transition-timing-function: cubic-bezier(.2, 1, .35, 1);
@@ -774,6 +776,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   letter-spacing: -.06em;
   text-box: trim-both cap alphabetic;
 }
+.catalog-feature h2 span { display: inline-block; }
 
 .catalog-feature__copy p {
   max-width: 340px;
@@ -795,8 +798,41 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   font: 500 14px/1 "Exo 2", Arial, sans-serif;
   text-decoration: none;
   text-transform: uppercase;
+  white-space: nowrap;
 }
-.catalog-feature__link:hover { background: #252525; }
+.catalog-feature__link:is(:hover, :focus-visible) { background: #f1f1f1; color: #000; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-feature h2[data-catalog-entrance="waiting"],
+  .catalog-feature__link[data-catalog-entrance="waiting"]:not(:focus-visible) { opacity: 0; }
+  .catalog-feature h2[data-catalog-entrance="visible"] span {
+    animation: heading-line-in 550ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .catalog-feature__link {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: transparent;
+    transition: color 350ms ease;
+  }
+  .catalog-feature__link:is(:hover, :focus-visible) { background: transparent; }
+  .catalog-feature__link::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: #000;
+    transition: background-color 450ms ease;
+  }
+  .catalog-feature__link:is(:hover, :focus-visible)::before { background: #f1f1f1; }
+  .catalog-feature__link[data-catalog-entrance="visible"]::before {
+    animation: header-action-in 850ms cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .catalog-feature__link[data-catalog-entrance="visible"]:not(:focus-visible) .navigation__label-track {
+    animation: header-label-in 560ms cubic-bezier(.22, 1, .36, 1) 290ms both;
+  }
+  .catalog-feature__link[data-catalog-entrance="visible"]:focus-visible::before { animation: none; }
+}
 
 .catalog-slider {
   display: grid;
@@ -808,6 +844,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 .catalog-slider__thumbnails {
   grid-area: thumbnails;
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: flex-start;
   gap: calc(10 * var(--catalog-unit));
@@ -832,6 +870,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .catalog-slider__thumbnail span { text-box: trim-both cap alphabetic; }
 
 .catalog-slider__viewport {
+  --catalog-track-height: 2px;
   grid-area: preview;
   position: relative;
   overflow: hidden;
@@ -840,16 +879,22 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .catalog-slider__placeholder { display: block; width: 100%; height: auto; }
 .catalog-slider__frame {
   position: absolute;
-  inset: 0 0 1.393728%;
-  opacity: 0;
-  transition: opacity 450ms ease;
+  inset: 0 0 var(--catalog-track-height);
+  visibility: hidden;
+  background: #d9d9d9;
 }
-.catalog-slider__frame.is-current { opacity: 1; }
+.catalog-slider__frame:nth-of-type(2) { background: #c8c8c8; }
+.catalog-slider__frame:nth-of-type(3) { background: #e5e5e5; }
+.catalog-slider__frame.is-outgoing { visibility: visible; z-index: 1; }
+.catalog-slider__frame.is-current { visibility: visible; z-index: 2; }
 .catalog-slider__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.catalog-slider__mask { position: absolute; width: 0; height: 0; }
 .catalog-slider__progress-track {
   position: absolute;
+  z-index: 3;
   inset: auto 0 0;
-  height: max(4px, 1.393728%);
+  height: var(--catalog-track-height);
+  background: #f1f1f1;
 }
 .catalog-slider__progress {
   display: block;
@@ -893,8 +938,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .catalog-slider__thumbnail { width: 100%; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .catalog-slider__frame { transition: none; }
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .catalog-feature h2[data-catalog-entrance="visible"] span {
+    animation-duration: 1.2s;
+    animation-timing-function: cubic-bezier(.16, 1, .3, 1);
+  }
 }
 
 .project-list {

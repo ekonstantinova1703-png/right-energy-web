@@ -1,7 +1,7 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="910" height="861" viewBox="0 0 910 861" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Active Slide" clip-path="url(#clip0_0_4)">
 <rect id="Background Image / Placeholder" width="910" height="861" rx="6" fill="#D9D9D9"/>
-<path id="Autoplay Progress Track" d="M0 849H910V855C910 858.314 907.314 861 904 861H6C2.68629 861 0 858.314 0 855V849Z" fill="#F1F1F1"/>
+<path id="Autoplay Progress Track" d="M0 859H910C910 860.105 909.105 861 908 861H2C0.89543 861 0 860.105 0 859Z" fill="#F1F1F1"/>
 </g>
 <defs>
 <clipPath id="clip0_0_4">
