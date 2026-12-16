@@ -1098,7 +1098,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   position: relative;
   isolation: isolate;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   overflow: hidden;
   min-height: max(360px, calc(1080 * var(--divider-unit)));
   margin-block-start: max(72px, calc(300 * var(--divider-unit)));
@@ -1115,11 +1115,20 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 @media (min-width: 901px) {
   .image-divider__panel {
-    padding: calc(60 * var(--divider-unit)) calc(50 * var(--divider-unit)) calc(70 * var(--divider-unit));
+    padding: calc(50 * var(--divider-unit));
   }
   .image-divider h2 {
     width: calc(998 * var(--divider-unit));
     font-size: calc(60 * var(--divider-unit));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image-divider__panel[data-image-motion] { background: #242424; }
+  .image-divider__panel[data-image-motion] .image-divider__background {
+    transform: scale(var(--image-divider-scale, 1));
+    clip-path: inset(var(--image-divider-inset, 0%));
+    opacity: var(--image-divider-opacity, 1);
   }
 }
 
