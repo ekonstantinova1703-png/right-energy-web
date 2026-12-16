@@ -1,3 +1,35 @@
+function setUpProjectListDividers(table) {
+  if (!("ResizeObserver" in window)) return;
+
+  const wrapper = table.parentElement;
+  const rows = [...table.tBodies[0].rows];
+  const layer = document.createElement("div");
+  layer.className = "project-list__dividers";
+  layer.setAttribute("aria-hidden", "true");
+  const dividers = [...rows, table].map(() => {
+    const line = document.createElement("span");
+    line.className = "project-list__divider";
+    layer.append(line);
+    return line;
+  });
+  wrapper.append(layer);
+
+  function alignDividers() {
+    const top = wrapper.getBoundingClientRect().top;
+    for (const [index, row] of rows.entries()) {
+      dividers[index].style.top = `${row.getBoundingClientRect().top - top}px`;
+    }
+    const bottom = table.getBoundingClientRect().bottom - top;
+    dividers.at(-1).style.top = `calc(${bottom}px - 1px)`;
+  }
+
+  alignDividers();
+  wrapper.classList.add("has-overlay-dividers");
+  const observer = new ResizeObserver(alignDividers);
+  observer.observe(table);
+  for (const row of rows) observer.observe(row);
+}
+
 const projectList = document.querySelector("[data-project-list]");
 
 if (projectList) {
@@ -7,6 +39,7 @@ if (projectList) {
   const narrowProjectList = window.matchMedia("(max-width: 900px)");
   const projectTouchInput = window.matchMedia("(hover: none)");
   let activeProject = null;
+  setUpProjectListDividers(projectTable.parentElement);
 
   function showProject(row) {
     activeProject?.classList.remove("is-active");
