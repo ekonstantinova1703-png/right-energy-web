@@ -77,20 +77,14 @@ function moveCatalogThumbnails(slides, viewport, reducedMotion) {
 
     observer.disconnect();
     offsets.forEach(({ x, y }, index) => {
-      const keyframes = Array.from({ length: 17 }, (_, step) => {
-        const time = step / 16;
-        const rest = 1 - time;
-        const start = rest ** 3;
-        const early = 3 * rest ** 2 * time;
-        const late = 3 * rest * time ** 2;
-        const left = x * (start + early * .84 + late * .04);
-        const top = y * (start + early * .25 + late * .32);
-        return { transform: `translate(${left}px, ${top}px)` };
-      });
+      const keyframes = [
+        { transform: `translate(${x}px, ${y}px)`, easing: "cubic-bezier(.35, 0, .35, 1)" },
+        { transform: `translate(0, ${y}px)`, offset: .46, easing: "cubic-bezier(.35, 0, .25, 1)" },
+        { transform: "translate(0, 0)" }
+      ];
       animations.push(slides[index].animate(keyframes, {
         duration: 1050,
         delay: index * 110,
-        easing: "cubic-bezier(.22, 1, .36, 1)",
         fill: "both"
       }));
     });
