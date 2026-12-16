@@ -35,9 +35,10 @@ function moveCatalogThumbnails(slides, viewport, reducedMotion) {
 
   function placeStack() {
     const preview = viewport.getBoundingClientRect();
-    const track = viewport.querySelector(".catalog-slider__progress-track");
-    const stackLeft = intro.getBoundingClientRect().left;
-    const stackBottom = preview.bottom - (stackLeft >= preview.left ? track.offsetHeight : 0);
+    const introLeft = intro.getBoundingClientRect().left;
+    const isBelowPreview = thumbnails.getBoundingClientRect().top >= preview.bottom;
+    const stackLeft = isBelowPreview ? Math.max(0, introLeft - 12) : introLeft;
+    const stackBottom = isBelowPreview ? thumbnails.getBoundingClientRect().bottom + 28 : preview.bottom;
     for (const slide of slides) slide.style.removeProperty("transform");
 
     offsets = slides.map((slide, index) => {
