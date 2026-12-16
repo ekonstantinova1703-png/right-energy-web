@@ -31,6 +31,7 @@ function moveCatalogThumbnails(slides, viewport, reducedMotion) {
   const intro = viewport.closest(".catalog-feature__layout").querySelector(".catalog-feature__intro");
   const animations = [];
   let offsets;
+  thumbnails.dataset.catalogStacking = "";
 
   function placeStack() {
     const preview = viewport.getBoundingClientRect();
@@ -56,6 +57,7 @@ function moveCatalogThumbnails(slides, viewport, reducedMotion) {
       slide.style.removeProperty("transform");
       slide.style.removeProperty("z-index");
     }
+    delete thumbnails.dataset.catalogStacking;
     window.removeEventListener("resize", onResize);
     thumbnails.removeEventListener("focusin", onFocus);
     reducedMotion.removeEventListener("change", finish);
@@ -100,6 +102,36 @@ function moveCatalogThumbnails(slides, viewport, reducedMotion) {
   window.addEventListener("resize", onResize);
   thumbnails.addEventListener("focusin", onFocus);
   reducedMotion.addEventListener("change", finish);
+}
+
+function scaleCatalogOnScroll(carousel, viewport, reducedMotion) {
+  let frame;
+  let previousProgress;
+
+  function update() {
+    frame = undefined;
+    const height = viewport.offsetHeight;
+    const top = carousel.getBoundingClientRect().top;
+    const progress = reducedMotion.matches || !height ? 0 : Math.min(1, Math.max(0, -top / height));
+    if (progress === previousProgress) return;
+
+    previousProgress = progress;
+    const offset = 0.2;
+    const duration = 1 - offset;
+    const frameProgress = Math.min(1, progress / duration);
+    const thumbnailsProgress = Math.max(0, (progress - offset) / duration);
+    carousel.style.setProperty("--catalog-frame-scale", 1 - 0.2 * frameProgress);
+    carousel.style.setProperty("--catalog-thumbnails-scale", 1 - 0.2 * thumbnailsProgress);
+  }
+
+  function scheduleUpdate() {
+    frame ??= requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  reducedMotion.addEventListener("change", scheduleUpdate);
+  scheduleUpdate();
 }
 
 function createCatalogBlinds(viewport, frames, reducedMotion) {
@@ -181,5 +213,6 @@ if (catalogCarousel) {
 
   revealCatalogIntro(catalogCarousel.closest(".catalog-feature"), reducedCatalogMotion);
   moveCatalogThumbnails(slides, viewport, reducedCatalogMotion);
+  scaleCatalogOnScroll(catalogCarousel, viewport, reducedCatalogMotion);
   startCarousel(slides, frames, () => progressBar, viewport, createCatalogBlinds(viewport, frames, reducedCatalogMotion));
 }
