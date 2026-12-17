@@ -1,76 +1,33 @@
-const projectDigitPatterns = [
-  "01110 10001 10011 10101 11001 10001 01110",
-  "010 110 010 010 010 010 111",
-  "01110 10001 00001 00110 01000 10000 11111",
-  "11110 00001 00001 01110 00001 00001 11110",
-  "00010 00110 01010 10010 11111 00010 00010",
-  "11111 10000 10000 11110 00001 00001 11110",
-  "01110 10000 10000 11110 10001 10001 01110",
-  "11111 00001 00010 00100 01000 01000 01000",
-  "01110 10001 10001 01110 10001 10001 01110",
-  "01110 10001 10001 01111 00001 00001 01110"
-].map((pattern) => pattern.split(" "));
-
 function animateProjectCount(number, reducedMotion) {
   const total = Number(number.getAttribute("aria-label"));
-  const canvas = document.createElement("canvas");
-  const context = canvas.getContext("2d");
-  const { width, height } = number.getBoundingClientRect();
-  if (!context || !height || !Number.isInteger(total) || total < 1) {
+  if (!Number.isInteger(total) || total < 1) {
     delete number.dataset.projectMotion;
     return;
   }
 
-  const glyphHeight = 76;
-  const scale = height / glyphHeight;
-  const viewWidth = width / scale;
-  const gap = parseFloat(getComputedStyle(number).columnGap) / scale;
-  const rows = [0, 11, 23, 35, 47, 58, 70];
-  const narrowColumns = [0, 12, 23];
-  const wideColumns = [0, 11, 23, 35, 46];
+  const counting = document.createElement("span");
+  counting.className = "completed-projects__counting";
+  counting.setAttribute("aria-hidden", "true");
+  counting.textContent = "0";
+  number.append(counting);
 
-  canvas.setAttribute("aria-hidden", "true");
-  canvas.width = Math.ceil(width * devicePixelRatio);
-  canvas.height = Math.ceil(height * devicePixelRatio);
-  context.scale(canvas.width / viewWidth, canvas.height / glyphHeight);
-  number.append(canvas);
-
-  let previousValue;
-  function draw(value) {
-    if (value === previousValue) return;
-    previousValue = value;
-    context.clearRect(0, 0, viewWidth, glyphHeight);
-    let right = viewWidth;
-
-    for (const digit of String(value).split("").reverse()) {
-      const columns = digit === "1" ? narrowColumns : wideColumns;
-      const left = right - columns.at(-1) - 6;
-
-      projectDigitPatterns[Number(digit)].forEach((row, y) => {
-        columns.forEach((column, x) => {
-          if (row[x] === "1") context.fillRect(left + column, rows[y], 6, 6);
-        });
-      });
-      right = left - gap;
-    }
-  }
-
-  const duration = 700;
+  const duration = 850;
   const start = performance.now();
+
   function tick(time) {
     const progress = Math.min(1, Math.max(0, (time - start) / duration));
-    if (progress === 1 || reducedMotion.matches || !canvas.isConnected) {
-      canvas.remove();
+    if (progress === 1 || reducedMotion.matches || !counting.isConnected) {
+      counting.remove();
       delete number.dataset.projectMotion;
       return;
     }
 
-    const eased = 1 - 2 ** (-10 * progress);
-    draw(Math.round(total * eased));
+    const eased = 1 - (1 - progress) ** 3;
+    const value = String(Math.round(total * eased));
+    if (counting.textContent !== value) counting.textContent = value;
     requestAnimationFrame(tick);
   }
 
-  draw(0);
   requestAnimationFrame(tick);
 }
 
@@ -105,7 +62,7 @@ if (!reducedProjectMotion.matches && "IntersectionObserver" in window) {
     observer.disconnect();
     for (const element of elements) {
       delete element.dataset.projectMotion;
-      element.querySelector("canvas")?.remove();
+      element.querySelector(".completed-projects__counting")?.remove();
     }
     reducedProjectMotion.removeEventListener("change", restoreStaticProjects);
   }
