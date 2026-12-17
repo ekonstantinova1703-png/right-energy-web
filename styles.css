@@ -1400,6 +1400,7 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   text-wrap: balance;
   text-box: trim-both cap alphabetic;
 }
+.license-dialog__header h2:focus { outline: none; }
 .license-dialog__close {
   display: grid;
   place-items: center;
