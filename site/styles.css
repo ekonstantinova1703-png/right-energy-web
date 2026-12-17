@@ -635,8 +635,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   gap: 16px;
 }
 
-.completed-projects__stat,
-.completed-projects__number {
+.completed-projects__stat {
   display: flex;
   gap: 8px;
 }
@@ -644,6 +643,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .completed-projects__stat { flex-direction: column; align-items: flex-start; }
 .completed-projects__number {
   position: relative;
+  display: flex;
   font-size: 64px;
   font-weight: 600;
   line-height: 1.05;
@@ -693,10 +693,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .completed-projects__rule[data-project-motion="visible"] img {
     animation: projects-divider-in 2s ease backwards;
   }
-  .completed-projects__number[data-project-motion] > span { visibility: hidden; }
+  .completed-projects__number[data-project-motion] > span:first-child { visibility: hidden; }
 }
 
-.completed-projects__number canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.completed-projects__counting { position: absolute; inset: 0; }
 
 @keyframes projects-divider-in {
   from { clip-path: inset(0 100% 0 0); }
@@ -736,7 +736,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     grid-template-columns: 462fr 448fr;
     gap: 0;
   }
-  .completed-projects__number { gap: calc(12 * var(--projects-unit)); }
   .completed-projects__stat {
     flex-direction: row;
     align-items: end;
