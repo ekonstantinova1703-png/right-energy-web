@@ -713,9 +713,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   }
   .catalog-categories__divider[data-project-motion="waiting"] img,
   .licenses__divider[data-project-motion="waiting"],
+  .testimonials__divider[data-project-motion="waiting"],
   .completed-projects__rule[data-project-motion="waiting"] img { clip-path: inset(0 100% 0 0); }
   .catalog-categories__divider[data-project-motion="visible"] img,
   .licenses__divider[data-project-motion="visible"],
+  .testimonials__divider[data-project-motion="visible"],
   .completed-projects__rule[data-project-motion="visible"] img {
     animation: projects-divider-in 2s ease backwards;
   }
