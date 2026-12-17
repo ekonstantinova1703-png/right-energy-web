@@ -104,7 +104,7 @@ if (testimonialCarousel) {
     testimonialCarousel.querySelectorAll("[data-testimonial-slide]"),
     testimonialCarousel.querySelectorAll("[data-testimonial-frame]"),
     null,
-    testimonialCarousel.querySelector(".testimonials__viewport")
+    testimonialCarousel.querySelector(".testimonials__body")
   );
   testimonialCarousel.querySelector("[data-testimonial-previous]").addEventListener("click", () => moveTestimonial(-1));
   testimonialCarousel.querySelector("[data-testimonial-next]").addEventListener("click", () => moveTestimonial(1));
