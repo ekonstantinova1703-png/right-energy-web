@@ -1151,7 +1151,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 .licenses__layout {
   --licenses-unit: 1px;
-  --license-gap: 20px;
+  --license-gap: 10px;
   --license-card-width: 100%;
   padding: 64px var(--gutter) 0;
   font-optical-sizing: none;
@@ -1217,6 +1217,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .licenses__cards::-webkit-scrollbar { display: none; }
 .licenses__cards[data-license-moving] { scroll-snap-type: none; }
 .licenses__cards[data-license-moving] .licenses__card { overflow: visible; }
+@media (hover: hover) and (pointer: fine) {
+  .licenses__cards { cursor: grab; user-select: none; }
+  .licenses__cards[data-license-dragging] { cursor: grabbing; }
+}
 .licenses__card {
   display: flex;
   flex: 0 0 var(--license-card-width);
@@ -1258,7 +1262,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 @media (min-width: 901px) {
   .licenses__layout {
     --licenses-unit: calc(100cqw / 1920);
-    --license-gap: max(20px, calc(32 * var(--licenses-unit)));
     --license-card-width: calc((100% - 2 * var(--license-gap)) / 3);
     padding: calc(200 * var(--licenses-unit)) calc(50 * var(--licenses-unit)) 0;
   }
