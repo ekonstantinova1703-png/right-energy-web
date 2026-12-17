@@ -38,7 +38,7 @@ if (!reducedProjectMotion.matches && "IntersectionObserver" in window) {
     ".completed-projects__label, .completed-projects__stat-label, " +
     ".completed-projects__rule, .completed-projects__number, .catalog-categories h2, " +
     ".catalog-categories__divider, .catalog-categories__link, .project-list h2, " +
-    ".project-list__divider, .licenses h2, .licenses__divider"
+    ".project-list__divider, .licenses h2, .licenses__divider, .testimonials__divider"
   );
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
