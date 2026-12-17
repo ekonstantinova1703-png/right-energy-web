@@ -10,7 +10,8 @@ if (aboutImage) {
 
     if (reducedLabelMotion.matches) {
       labels.style.removeProperty("--feature-label-offset");
-      labels.style.removeProperty("--feature-label-dissolve");
+      labels.style.removeProperty("--feature-label-opacity");
+      labels.removeAttribute("data-scroll-end");
       return;
     }
 
@@ -20,12 +21,12 @@ if (aboutImage) {
     const start = Math.max(viewportHeight * 0.55, end + section.height * 0.55);
     const progress = Math.min(1, Math.max(0, (start - section.top) / (start - end)));
     const distance = Math.max(0, section.height - labels.offsetTop - labels.offsetHeight);
-    const dissolveStart = 0.8;
-    const dissolve = Math.max(0, (progress - dissolveStart) / (1 - dissolveStart));
-    const easedDissolve = dissolve * dissolve * (3 - 2 * dissolve);
+    const darken = Math.max(0, (progress - 0.9) / 0.1);
+    const easedDarken = darken * darken * (3 - 2 * darken);
 
     labels.style.setProperty("--feature-label-offset", `${distance * progress}px`);
-    labels.style.setProperty("--feature-label-dissolve", easedDissolve);
+    labels.style.setProperty("--feature-label-opacity", 0.3 + 0.7 * easedDarken);
+    labels.toggleAttribute("data-scroll-end", progress === 1);
   }
 
   function requestImageLabelsUpdate() {
