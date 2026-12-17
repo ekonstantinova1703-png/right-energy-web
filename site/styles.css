@@ -1317,8 +1317,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   scrollbar-width: none;
 }
 .licenses__cards::-webkit-scrollbar { display: none; }
-.licenses__cards[data-license-moving],
-.licenses__cards[data-license-marquee] { scroll-snap-type: none; }
+.licenses__cards[data-license-moving] { scroll-snap-type: none; }
 @media (hover: hover) and (pointer: fine) {
   .licenses__cards { cursor: grab; user-select: none; }
   .licenses__cards[data-license-dragging] { cursor: grabbing; }
@@ -1330,7 +1329,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   scroll-snap-align: start;
 }
 .licenses__card-surface {
-  translate: var(--license-auto-offset, 0px);
   position: relative;
   display: flex;
   width: 100%;
