@@ -792,7 +792,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 .catalog-categories h2,
 .catalog-categories h3,
-.catalog-categories__details p {
+.catalog-categories__description,
+.catalog-categories__count {
   margin: 0;
   text-box: trim-both cap alphabetic;
 }
@@ -824,7 +825,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   margin-block-start: 20px;
 }
 
-.catalog-categories__actions,
 .catalog-categories__details {
   display: flex;
   flex-direction: column;
@@ -833,12 +833,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   min-width: 0;
 }
 .catalog-categories h3 {
+  align-self: start;
   font-size: clamp(24px, 5vw, 30px);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -.06em;
 }
-.catalog-categories__details p {
+.catalog-categories__description {
   max-width: 296px;
   font-size: 16px;
   line-height: 1.15;
@@ -850,6 +851,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   align-items: center;
   justify-content: center;
   min-height: 44px;
+  margin-block-start: 16px;
   padding-inline: 15px;
   border: 1px solid #000;
   border-radius: 6px;
@@ -892,61 +894,87 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   }
   .catalog-categories__link[data-project-motion="visible"]:focus-visible::before { animation: none; }
 }
-.catalog-categories__photo { display: block; width: min(100%, 255px); height: auto; }
+.catalog-categories__product { width: min(100%, 243px); }
+.catalog-categories__product .catalog-categories__count {
+  margin-block-end: 15px;
+  color: rgb(0 0 0 / 30%);
+  font: 400 14px/1.15 "Exo 2", Arial, sans-serif;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+}
+.catalog-categories__photo,
 .catalog-categories__preview {
-  aspect-ratio: 910 / 650;
   border-radius: 6px;
   background: #d9d9d9;
+}
+.catalog-categories__photo { aspect-ratio: 243 / 234; }
+.catalog-categories__preview { aspect-ratio: 910 / 650; }
+.catalog-categories__divider--end { margin-block-start: 30px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-categories__preview {
+    transform: scale(calc(1 - .2 * min(1, var(--category-media-progress, 0) / .75)));
+  }
+  .catalog-categories__photo {
+    transform: scale(calc(1 - .2 * max(0, (var(--category-media-progress, 0) - .25) / .75)));
+  }
 }
 
 @media (min-width: 901px) {
   .catalog-categories__layout {
     --catalog-category-unit: calc(100cqw / 1920);
-    padding: calc(220 * var(--catalog-category-unit)) calc(50 * var(--catalog-category-unit)) 0;
+    padding: calc(300 * var(--catalog-category-unit)) calc(50 * var(--catalog-category-unit)) calc(4 * var(--catalog-category-unit));
   }
   .catalog-categories h2 { font-size: calc(60 * var(--catalog-category-unit)); }
-  .catalog-categories__category { padding-top: calc(200 * var(--catalog-category-unit)); }
-  .catalog-categories__category:nth-of-type(2) { padding-top: calc(30 * var(--catalog-category-unit)); }
-  .catalog-categories__category:nth-of-type(3) { padding-top: calc(35 * var(--catalog-category-unit)); }
+  .catalog-categories__category,
+  .catalog-categories__divider--end { margin-block-start: calc(30 * var(--catalog-category-unit)); }
+  .catalog-categories__category { padding-top: 0; }
+  .catalog-categories__category:first-of-type { margin-block-start: calc(150 * var(--catalog-category-unit)); }
   .catalog-categories__row {
     grid-template-columns: minmax(0, 458fr) minmax(0, 452fr) minmax(0, 910fr);
     gap: 0;
     margin-block-start: calc(30 * var(--catalog-category-unit));
     min-height: calc(650 * var(--catalog-category-unit));
   }
-  .catalog-categories__category:nth-of-type(2) .catalog-categories__row {
-    margin-block-start: calc(39 * var(--catalog-category-unit));
-  }
-  .catalog-categories__category:nth-of-type(3) .catalog-categories__row {
-    margin-block-start: calc(17 * var(--catalog-category-unit));
-  }
   .catalog-categories__category:not(:first-of-type) .catalog-categories__row {
     min-height: calc(652 * var(--catalog-category-unit));
   }
-  .catalog-categories__actions { gap: 0; }
   .catalog-categories h3 {
-    min-height: calc(120 * var(--catalog-category-unit));
     font-size: max(16px, calc(30 * var(--catalog-category-unit)));
   }
   .catalog-categories__details {
     justify-content: space-between;
     padding-block-start: calc(8 * var(--catalog-category-unit));
   }
-  .catalog-categories__details p {
+  .catalog-categories__description {
+    min-height: calc(112 * var(--catalog-category-unit));
     max-width: calc(296 * var(--catalog-category-unit));
     font-size: max(12px, calc(18 * var(--catalog-category-unit)));
   }
-  .catalog-categories__photo { width: calc(255 * var(--catalog-category-unit)); }
-  .catalog-categories__preview {
-    aspect-ratio: auto;
-    border-radius: calc(6 * var(--catalog-category-unit));
+  .catalog-categories__product { width: calc(243 * var(--catalog-category-unit)); }
+  .catalog-categories__product .catalog-categories__count {
+    font-size: max(10px, calc(14 * var(--catalog-category-unit)));
+    margin-block-end: calc(15 * var(--catalog-category-unit));
   }
+  .catalog-categories__category:last-of-type .catalog-categories__product {
+    margin-block-end: calc(10 * var(--catalog-category-unit));
+  }
+  .catalog-categories__photo,
+  .catalog-categories__preview { border-radius: calc(6 * var(--catalog-category-unit)); }
+  .catalog-categories__preview { aspect-ratio: auto; }
   .catalog-categories__link {
     min-width: calc(88 * var(--catalog-category-unit));
     min-height: max(32px, calc(36 * var(--catalog-category-unit)));
+    margin-block-start: 0;
     padding-inline: calc(15 * var(--catalog-category-unit));
     font-size: max(12px, calc(14 * var(--catalog-category-unit)));
     border-radius: calc(6 * var(--catalog-category-unit));
+  }
+  .catalog-categories__category:nth-of-type(2) .catalog-categories__link {
+    min-width: calc(118 * var(--catalog-category-unit));
+  }
+  .catalog-categories__category:nth-of-type(3) .catalog-categories__link {
+    min-width: calc(114 * var(--catalog-category-unit));
   }
 }
 
