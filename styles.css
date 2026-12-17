@@ -652,11 +652,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .completed-projects__rule--end { margin-top: 40px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.catalog-categories, .project-list) h2[data-project-motion="waiting"],
+  :is(.catalog-categories, .project-list, .licenses) h2[data-project-motion="waiting"],
   .completed-projects :is(h2, .completed-projects__label, .completed-projects__stat-label)[data-project-motion="waiting"] {
     opacity: 0;
   }
-  :is(.catalog-categories, .project-list) h2[data-project-motion="visible"] span,
+  :is(.catalog-categories, .project-list, .licenses) h2[data-project-motion="visible"] span,
   .completed-projects h2[data-project-motion="visible"] .completed-projects__heading-line {
     animation: heading-line-in 550ms cubic-bezier(.22, 1, .36, 1) backwards;
   }
@@ -671,8 +671,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     animation-delay: 200ms;
   }
   .catalog-categories__divider[data-project-motion="waiting"] img,
+  .licenses__divider[data-project-motion="waiting"],
   .completed-projects__rule[data-project-motion="waiting"] img { clip-path: inset(0 100% 0 0); }
   .catalog-categories__divider[data-project-motion="visible"] img,
+  .licenses__divider[data-project-motion="visible"],
   .completed-projects__rule[data-project-motion="visible"] img {
     animation: projects-divider-in 2s ease backwards;
   }
@@ -744,7 +746,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 }
 
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  :is(.catalog-categories, .project-list) h2[data-project-motion="visible"] span,
+  :is(.catalog-categories, .project-list, .licenses) h2[data-project-motion="visible"] span,
   .completed-projects h2[data-project-motion="visible"] .completed-projects__heading-line {
     animation-duration: 1.2s;
     animation-timing-function: cubic-bezier(.16, 1, .3, 1);
@@ -1163,6 +1165,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   letter-spacing: -.06em;
   text-box: trim-both cap alphabetic;
 }
+.licenses h2 span { display: inline-block; }
 .licenses__header p {
   max-width: 356px;
   color: rgb(0 0 0 / 50%);
@@ -1213,23 +1216,28 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 }
 .licenses__cards::-webkit-scrollbar { display: none; }
 .licenses__card {
-  position: relative;
   display: flex;
   flex: 0 0 var(--license-card-width);
+  min-width: 0;
+  scroll-snap-align: start;
+  overflow: clip;
+}
+.licenses__card-surface {
+  position: relative;
+  display: flex;
+  width: 100%;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-  min-width: 0;
   min-height: 200px;
   padding: 20px;
   border-radius: 6px;
   font-size: 16px;
   line-height: 1.2;
   letter-spacing: -.04em;
-  scroll-snap-align: start;
   overflow-wrap: anywhere;
 }
-.licenses__card::before {
+.licenses__card-surface::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1268,7 +1276,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     height: calc(28 * var(--licenses-unit));
   }
   .licenses__cards { margin-top: calc(30 * var(--licenses-unit)); }
-  .licenses__card {
+  .licenses__card-surface {
     min-height: calc(278 * var(--licenses-unit));
     padding: calc(25 * var(--licenses-unit));
     border-radius: calc(6 * var(--licenses-unit));
@@ -1283,8 +1291,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .licenses__card:nth-child(3) .licenses__card-info p { margin-inline-start: var(--licenses-unit); }
   .licenses__card:nth-child(4n) {
     flex-basis: calc(448 * var(--licenses-unit));
-    padding-inline-start: calc(26 * var(--licenses-unit));
   }
+  .licenses__card:nth-child(4n) .licenses__card-surface { padding-inline-start: calc(26 * var(--licenses-unit)); }
 }
 
 .testimonials {
