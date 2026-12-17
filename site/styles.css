@@ -404,6 +404,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   padding: 48px var(--gutter);
 }
 
+.about__descriptor {
+  order: -2;
+  color: rgb(0 0 0 / 50%);
+  font: 500 14px/1.15 "Exo 2", Arial, sans-serif;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  text-box: trim-both cap alphabetic;
+}
+
 .about__heading-area { width: 100%; }
 
 .about__heading {
@@ -453,9 +462,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 @media (min-width: 901px) {
   .about__layout {
     --about-unit: calc(100cqw / 1920);
+    position: relative;
     flex-direction: row;
     min-height: calc(1000 * var(--about-unit));
     padding: calc(70 * var(--about-unit)) calc(50 * var(--about-unit));
+  }
+  .about__descriptor {
+    position: absolute;
+    inset-block-start: calc(70 * var(--about-unit));
+    inset-inline-start: calc(50 * var(--about-unit));
+    font-size: calc(14 * var(--about-unit));
   }
   .about__heading-area {
     align-self: flex-end;
