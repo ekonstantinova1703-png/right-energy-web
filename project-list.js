@@ -42,10 +42,13 @@ if (projectList) {
   setUpProjectListDividers(projectTable.parentElement);
 
   function showProject(row) {
+    const switching = Boolean(activeProject && row && activeProject !== row);
     activeProject?.classList.remove("is-active");
     activeProject?.querySelector("button").setAttribute("aria-expanded", "false");
     activeProject = row;
-    projectPhoto.hidden = !row;
+    projectPhoto.hidden = narrowProjectList.matches && !row;
+    projectPhoto.classList.toggle("is-visible", Boolean(row));
+    if (row) projectPhoto.classList.toggle("is-switching", switching);
     if (!row) return;
 
     const name = row.querySelector("button");
@@ -54,12 +57,14 @@ if (projectList) {
     if (narrowProjectList.matches) {
       name.parentElement.append(projectPhoto);
     } else {
-      projectLayout.append(projectPhoto);
+      if (projectPhoto.parentElement !== projectLayout) projectLayout.append(projectPhoto);
       const bounds = name.getBoundingClientRect();
       const center = bounds.top + bounds.height / 2 - projectLayout.getBoundingClientRect().top;
       projectPhoto.style.setProperty("--project-photo-center", `${center}px`);
     }
   }
+
+  showProject(null);
 
   function projectRow(node) {
     return node instanceof Element ? node.closest("[data-project-row]") : null;
@@ -73,15 +78,21 @@ if (projectList) {
   projectTable.addEventListener("pointerout", (event) => {
     if (event.pointerType === "touch") return;
     const row = projectRow(event.target);
-    if (row && row !== projectRow(event.relatedTarget) && row === activeProject) {
-      showProject(projectRow(document.activeElement.matches(":focus-visible") ? document.activeElement : null));
+    const nextRow = projectRow(event.relatedTarget);
+    if (row && row !== nextRow && row === activeProject) {
+      const focused = document.activeElement;
+      showProject(nextRow ?? projectRow(focused?.matches(":focus-visible") ? focused : null));
     }
   });
   projectTable.addEventListener("focusin", (event) => {
     if (event.target.matches(":focus-visible")) showProject(projectRow(event.target));
   });
   projectTable.addEventListener("focusout", (event) => {
-    if (projectRow(event.target) === activeProject) showProject(projectTable.querySelector("tr:hover"));
+    if (projectRow(event.target) === activeProject) {
+      const next = event.relatedTarget;
+      const nextRow = next instanceof Element && next.matches(":focus-visible") ? projectRow(next) : null;
+      showProject(nextRow ?? projectTable.querySelector("tr:hover"));
+    }
   });
   projectTable.addEventListener("click", (event) => {
     const row = projectRow(event.target);
@@ -95,6 +106,6 @@ if (projectList) {
     if (event.key === "Escape") showProject(null);
   });
   window.addEventListener("resize", () => {
-    if (activeProject) showProject(activeProject);
+    showProject(activeProject);
   });
 }

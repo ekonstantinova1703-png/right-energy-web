@@ -1139,11 +1139,29 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .project-list__photo {
     position: absolute;
     z-index: 1;
-    top: var(--project-photo-center);
+    top: var(--project-photo-center, 0px);
     left: calc(520 * var(--list-unit));
     width: calc(259 * var(--list-unit));
     margin: 0;
     transform: translateY(-50%);
+    visibility: hidden;
+  }
+  .project-list__photo.is-visible { visibility: visible; }
+}
+
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .project-list__photo {
+    opacity: 0;
+    transform: translateY(-50%) scale(.9);
+    transition: opacity 260ms ease, transform 300ms ease, visibility 300ms;
+  }
+  .project-list__photo.is-visible {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  .project-list__photo.is-switching {
+    transition: top 340ms cubic-bezier(.22, 1, .36, 1),
+      opacity 260ms ease, transform 300ms ease, visibility 300ms;
   }
 }
 
