@@ -4,6 +4,7 @@ if (licenses) {
   const cards = licenses.querySelector("[data-license-cards]");
   const previous = licenses.querySelector("[data-license-previous]");
   const next = licenses.querySelector("[data-license-next]");
+  const pause = licenses.querySelector("[data-license-pause]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const originals = [...cards.children];
   const count = originals.length;
@@ -38,6 +39,14 @@ if (licenses) {
   let lastTime;
   let scrollTimer;
   let drag;
+  let autoFrame;
+  let autoTimer;
+  let autoPosition;
+  let autoTime;
+  let inView = false;
+  let hovered = false;
+  let touchPointer;
+  let paused = false;
 
   const wrapIndex = value => ((value % count) + count) % count;
   const smoothStep = value => value * value * (3 - 2 * value);
@@ -51,6 +60,52 @@ if (licenses) {
     positions = items.map(card => card.getBoundingClientRect().left - left);
     loopStart = positions[count];
     loopWidth = positions[count * 2] - loopStart;
+  }
+
+  function stopAutoplay() {
+    cancelAnimationFrame(autoFrame);
+    autoFrame = undefined;
+    cards.style.removeProperty("--license-auto-offset");
+  }
+
+  function tickAutoplay(time) {
+    const elapsed = Math.min(50, time - autoTime);
+    autoTime = time;
+    autoPosition = wrap(autoPosition + elapsed * 0.03);
+    cards.scrollLeft = autoPosition;
+    cards.style.setProperty("--license-auto-offset", `${cards.scrollLeft - autoPosition}px`);
+    autoFrame = requestAnimationFrame(tickAutoplay);
+  }
+
+  function syncAutoplay() {
+    const active = inView && !document.hidden && !reducedMotion.matches && !paused &&
+      !hovered && !drag && touchPointer === undefined && frame === undefined && autoTimer === undefined;
+    if (!active) {
+      stopAutoplay();
+    } else if (autoFrame === undefined) {
+      cards.dataset.licenseMarquee = "";
+      autoPosition = cards.scrollLeft;
+      autoTime = performance.now();
+      autoFrame = requestAnimationFrame(time => {
+        autoTime = time;
+        tickAutoplay(time);
+      });
+    }
+  }
+
+  function deferAutoplay() {
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(() => {
+      autoTimer = undefined;
+      syncAutoplay();
+    }, 1000);
+    syncAutoplay();
+  }
+
+  function updatePauseButton() {
+    pause.hidden = reducedMotion.matches;
+    pause.setAttribute("aria-label", paused ? "Запустить движение карточек" : "Приостановить движение карточек");
+    pause.toggleAttribute("data-paused", paused);
   }
 
   function stopMotion() {
@@ -67,6 +122,7 @@ if (licenses) {
   function settle() {
     cards.scrollLeft = wrap(target ?? cards.scrollLeft);
     stopMotion();
+    syncAutoplay();
   }
 
   function animate(time) {
@@ -103,6 +159,7 @@ if (licenses) {
 
   function moveTo(destination, direction) {
     clearTimeout(scrollTimer);
+    deferAutoplay();
     target = destination;
     if (reducedMotion.matches) {
       settle();
@@ -137,7 +194,8 @@ if (licenses) {
   }
 
   function recenterNativeScroll() {
-    if (frame !== undefined || drag) return;
+    if (frame !== undefined || autoFrame !== undefined || drag) return;
+    deferAutoplay();
     clearTimeout(scrollTimer);
     if (cards.scrollLeft < loopStart - 1 || cards.scrollLeft > loopStart + loopWidth + 1) {
       scrollTimer = setTimeout(() => { cards.scrollLeft = wrap(cards.scrollLeft); }, 140);
@@ -146,6 +204,8 @@ if (licenses) {
 
   function startDrag(event) {
     if (event.pointerType !== "mouse") {
+      touchPointer = event.pointerId;
+      deferAutoplay();
       if (frame !== undefined) stopMotion();
       return;
     }
@@ -153,6 +213,7 @@ if (licenses) {
     stopMotion();
     clearTimeout(scrollTimer);
     drag = { id: event.pointerId, x: event.clientX, start: cards.scrollLeft, distance: 0 };
+    syncAutoplay();
     cards.setPointerCapture(event.pointerId);
     cards.dataset.licenseDragging = "";
     cards.dataset.licenseMoving = "";
@@ -179,24 +240,65 @@ if (licenses) {
     moveTo(desired, direction);
   }
 
+  function finishTouch(event) {
+    if (touchPointer !== event.pointerId) return;
+    touchPointer = undefined;
+    deferAutoplay();
+  }
+
   measure();
   cards.scrollLeft = loopStart;
   previous.disabled = false;
   next.disabled = false;
+  updatePauseButton();
 
   previous.addEventListener("click", () => moveCard(-1));
   next.addEventListener("click", () => moveCard(1));
+  pause.addEventListener("click", () => {
+    paused = !paused;
+    updatePauseButton();
+    syncAutoplay();
+  });
+  cards.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "mouse") return;
+    hovered = true;
+    syncAutoplay();
+  });
+  cards.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "mouse") return;
+    hovered = false;
+    syncAutoplay();
+  });
   cards.addEventListener("scroll", recenterNativeScroll, { passive: true });
   cards.addEventListener("pointerdown", startDrag);
   cards.addEventListener("pointermove", dragCards);
   cards.addEventListener("pointerup", finishDrag);
   cards.addEventListener("lostpointercapture", finishDrag);
-  cards.addEventListener("wheel", stopMotion, { passive: true });
+  window.addEventListener("pointerup", finishTouch);
+  window.addEventListener("pointercancel", finishTouch);
+  cards.addEventListener("wheel", event => {
+    if (!event.deltaX && !event.shiftKey) return;
+    stopMotion();
+    deferAutoplay();
+  }, { passive: true });
   window.addEventListener("resize", () => {
+    stopAutoplay();
     const current = wrapIndex(positions.findLastIndex(value => value <= wrap(target ?? cards.scrollLeft) + 1));
     stopMotion();
     measure();
     cards.scrollLeft = positions[count + current];
+    syncAutoplay();
   });
-  reducedMotion.addEventListener("change", settle);
+  reducedMotion.addEventListener("change", () => {
+    stopAutoplay();
+    settle();
+    if (reducedMotion.matches) delete cards.dataset.licenseMarquee;
+    updatePauseButton();
+  });
+  document.addEventListener("visibilitychange", syncAutoplay);
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncAutoplay();
+  });
+  observer.observe(cards);
 }
