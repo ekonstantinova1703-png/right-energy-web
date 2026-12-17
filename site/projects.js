@@ -69,3 +69,34 @@ if (!reducedProjectMotion.matches && "IntersectionObserver" in window) {
 
   reducedProjectMotion.addEventListener("change", restoreStaticProjects);
 }
+
+const categoryRows = document.querySelectorAll(".catalog-categories__row");
+
+if (categoryRows.length) {
+  let catalogFrame;
+
+  function updateCatalogMedia() {
+    catalogFrame = undefined;
+
+    for (const row of categoryRows) {
+      if (reducedProjectMotion.matches) {
+        row.style.removeProperty("--category-media-progress");
+        continue;
+      }
+
+      const { top, height } = row.getBoundingClientRect();
+      const distance = Math.min(height, window.innerHeight * 0.8);
+      const progress = (window.innerHeight * 0.55 - top) / distance;
+      row.style.setProperty("--category-media-progress", Math.max(0, Math.min(1, progress)));
+    }
+  }
+
+  function requestCatalogMediaUpdate() {
+    catalogFrame ??= requestAnimationFrame(updateCatalogMedia);
+  }
+
+  window.addEventListener("scroll", requestCatalogMediaUpdate, { passive: true });
+  window.addEventListener("resize", requestCatalogMediaUpdate);
+  reducedProjectMotion.addEventListener("change", requestCatalogMediaUpdate);
+  requestCatalogMediaUpdate();
+}
