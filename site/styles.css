@@ -1412,6 +1412,10 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   cursor: pointer;
 }
 .license-dialog__close img { display: block; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .license-dialog__close img { transition: transform 220ms ease; }
+  .license-dialog__close:hover img { transform: rotate(45deg); }
+}
 .license-dialog__document {
   display: grid;
   justify-items: center;
