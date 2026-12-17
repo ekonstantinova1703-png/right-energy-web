@@ -52,6 +52,7 @@ function startCarousel(slides, frames, progressForSlide, viewport) {
     }
   }
   showSlide(0);
+  return (direction) => showSlide((activeIndex + direction + slides.length) % slides.length);
 }
 
 function startCoverParallax(cover) {
@@ -99,10 +100,12 @@ if (cover) {
 
 const testimonialCarousel = document.querySelector("[data-testimonial-carousel]");
 if (testimonialCarousel) {
-  startCarousel(
+  const moveTestimonial = startCarousel(
     testimonialCarousel.querySelectorAll("[data-testimonial-slide]"),
     testimonialCarousel.querySelectorAll("[data-testimonial-frame]"),
     null,
     testimonialCarousel.querySelector(".testimonials__viewport")
   );
+  testimonialCarousel.querySelector("[data-testimonial-previous]").addEventListener("click", () => moveTestimonial(-1));
+  testimonialCarousel.querySelector("[data-testimonial-next]").addEventListener("click", () => moveTestimonial(1));
 }
