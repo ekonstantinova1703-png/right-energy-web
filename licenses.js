@@ -7,10 +7,11 @@ if (licenses) {
   const reducedLicenseMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const surfaces = Array.from(cards.children, (card) => ({
     element: card.firstElementChild,
-    position: 0,
-    lag: 0.02
+    pull: 0,
+    shift: 0
   }));
   let target;
+  let approachStart;
   let position = 0;
   let velocity = 0;
   let frame;
@@ -29,7 +30,10 @@ if (licenses) {
     lastTime = undefined;
     velocity = 0;
     delete cards.dataset.licenseMoving;
-    for (const surface of surfaces) surface.element.style.removeProperty("transform");
+    for (const surface of surfaces) {
+      surface.shift = 0;
+      surface.element.style.removeProperty("transform");
+    }
     updateLicenseControls();
   }
 
@@ -51,10 +55,16 @@ if (licenses) {
     velocity = (velocity - response * change) * decay;
     cards.scrollLeft = position;
     const scrollPosition = cards.scrollLeft;
+    const distanceToTravel = target - approachStart;
+    const progress = distanceToTravel
+      ? Math.min(1, Math.max(0, (position - approachStart) / distanceToTravel))
+      : 1;
+    const approach = progress < 0.5 ? progress * 2 : (1 - progress) * 2;
+    const pull = approach ** 2 * (3 - 2 * approach);
 
     for (const surface of surfaces) {
-      surface.position += (position - surface.position) * -Math.expm1(-elapsed / surface.lag);
-      surface.element.style.transform = `translateX(${scrollPosition - surface.position}px)`;
+      surface.shift += (surface.pull * pull - surface.shift) * -Math.expm1(-elapsed / 0.06);
+      surface.element.style.transform = `translateX(${scrollPosition - position + surface.shift}px)`;
     }
 
     const settled = Math.abs(position - target) < 0.5 && Math.abs(velocity) < 4;
@@ -80,16 +90,17 @@ if (licenses) {
 
     if (frame === undefined) {
       position = cards.scrollLeft;
-      for (const surface of surfaces) surface.position = position;
       cards.dataset.licenseMoving = "";
       frame = requestAnimationFrame(animateLicenseMotion);
     }
 
-    const edge = direction > 0 ? position : position + cards.clientWidth - 1;
-    const first = positions.findLastIndex((value) => value <= edge);
+    approachStart = position;
+    const first = positions.findLastIndex((value) => value <= target + 1);
+    const gap = parseFloat(getComputedStyle(cards).columnGap);
+    const pullDistance = Math.min(gap * 0.78, Math.abs(target - position) * 0.16);
     surfaces.forEach((surface, index) => {
-      const order = Math.min(4, Math.max(0, (index - first) * direction));
-      surface.lag = 0.015 + 0.006 * order;
+      const order = (index - first) * direction;
+      surface.pull = order < 0 ? 0 : -direction * pullDistance * Math.max(0, 1 - order * 0.3);
     });
     updateLicenseControls();
   }
