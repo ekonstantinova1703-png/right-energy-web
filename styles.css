@@ -1151,7 +1151,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 .licenses__layout {
   --licenses-unit: 1px;
-  --license-gap: 12px;
+  --license-gap: 20px;
   --license-card-width: 100%;
   padding: 64px var(--gutter) 0;
   font-optical-sizing: none;
@@ -1257,7 +1257,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 @media (min-width: 901px) {
   .licenses__layout {
     --licenses-unit: calc(100cqw / 1920);
-    --license-gap: calc(10 * var(--licenses-unit));
+    --license-gap: max(20px, calc(32 * var(--licenses-unit)));
     --license-card-width: calc((100% - 2 * var(--license-gap)) / 3);
     padding: calc(200 * var(--licenses-unit)) calc(50 * var(--licenses-unit)) 0;
   }
@@ -1287,13 +1287,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 }
 
 @media (min-width: 1200px) {
-  .licenses__layout { --license-card-width: calc(447 * var(--licenses-unit)); }
-  .licenses__card:first-child { margin-inline-end: var(--licenses-unit); }
-  .licenses__card:nth-child(3) .licenses__card-info p { margin-inline-start: var(--licenses-unit); }
-  .licenses__card:nth-child(4n) {
-    flex-basis: calc(448 * var(--licenses-unit));
-  }
-  .licenses__card:nth-child(4n) .licenses__card-surface { padding-inline-start: calc(26 * var(--licenses-unit)); }
+  .licenses__layout { --license-card-width: calc((100% - 3 * var(--license-gap)) / 4); }
 }
 
 .testimonials {
