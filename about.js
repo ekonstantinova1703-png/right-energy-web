@@ -22,7 +22,7 @@ function getHeadingLines(heading) {
   return lines.map((words) => words.join(" "));
 }
 
-function revealCompanyHeading(heading) {
+function revealHeading(heading) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
 
@@ -53,7 +53,7 @@ function revealCompanyHeading(heading) {
     const content = document.createDocumentFragment();
     const lineElements = textLines.map((text, index) => {
       const line = document.createElement("span");
-      line.className = "about__heading-line";
+      line.className = "heading-reveal-line";
       line.style.setProperty("--heading-line-delay", `${index * 50}ms`);
       line.textContent = text;
       if (index) content.append(document.createElement("br"));
@@ -73,5 +73,4 @@ function revealCompanyHeading(heading) {
   observer.observe(heading);
 }
 
-const companyHeading = document.querySelector("[data-company-heading]");
-if (companyHeading) revealCompanyHeading(companyHeading);
+document.querySelectorAll("[data-company-heading], [data-heading-reveal]").forEach(revealHeading);
