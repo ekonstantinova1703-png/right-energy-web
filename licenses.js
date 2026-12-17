@@ -4,6 +4,10 @@ if (licenses) {
   const cards = licenses.querySelector("[data-license-cards]");
   const previous = licenses.querySelector("[data-license-previous]");
   const next = licenses.querySelector("[data-license-next]");
+  const licenseDialog = document.getElementById("license-dialog");
+  const dialogTitle = licenseDialog.querySelector("h2");
+  const documentSample = licenseDialog.querySelector(".license-dialog__document img");
+  const unavailable = licenseDialog.querySelector("[data-license-unavailable]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const originals = [...cards.children];
   const count = originals.length;
@@ -15,7 +19,6 @@ if (licenses) {
       const copy = card.cloneNode(true);
       copy.removeAttribute("data-node-id");
       copy.setAttribute("aria-hidden", "true");
-      copy.inert = true;
       group.append(copy);
     }
     return group;
@@ -25,6 +28,15 @@ if (licenses) {
   cards.append(copyCards());
   const items = [...cards.children];
   const surfaces = items.map(card => card.firstElementChild);
+  for (const card of originals) {
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "licenses__card-trigger";
+    trigger.setAttribute("aria-label", `Открыть: ${card.querySelector("h3").textContent}`);
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.setAttribute("aria-controls", licenseDialog.id);
+    card.firstElementChild.append(trigger);
+  }
   const shifts = Array(count).fill(0);
   const pulls = Array(count).fill(0);
   let positions;
@@ -38,6 +50,7 @@ if (licenses) {
   let lastTime;
   let scrollTimer;
   let drag;
+  let dragged = false;
 
   const wrapIndex = value => ((value % count) + count) % count;
   const smoothStep = value => value * value * (3 - 2 * value);
@@ -145,6 +158,7 @@ if (licenses) {
   }
 
   function startDrag(event) {
+    dragged = false;
     if (event.pointerType !== "mouse") {
       if (frame !== undefined) stopMotion();
       return;
@@ -153,14 +167,18 @@ if (licenses) {
     stopMotion();
     clearTimeout(scrollTimer);
     drag = { id: event.pointerId, x: event.clientX, start: cards.scrollLeft, distance: 0 };
-    cards.setPointerCapture(event.pointerId);
-    cards.dataset.licenseDragging = "";
-    cards.dataset.licenseMoving = "";
   }
 
   function dragCards(event) {
     if (drag?.id !== event.pointerId) return;
     drag.distance = drag.x - event.clientX;
+    if (!dragged) {
+      if (Math.abs(drag.distance) < 6) return;
+      dragged = true;
+      cards.setPointerCapture(event.pointerId);
+      cards.dataset.licenseDragging = "";
+      cards.dataset.licenseMoving = "";
+    }
     cards.scrollLeft = wrap(drag.start + drag.distance);
   }
 
@@ -168,6 +186,7 @@ if (licenses) {
     if (drag?.id !== event.pointerId) return;
     const { start, distance } = drag;
     drag = undefined;
+    if (!dragged) return;
     delete cards.dataset.licenseDragging;
     const from = cards.scrollLeft;
     const direction = distance < 0 ? -1 : 1;
@@ -186,10 +205,26 @@ if (licenses) {
 
   previous.addEventListener("click", () => moveCard(-1));
   next.addEventListener("click", () => moveCard(1));
+  cards.addEventListener("click", (event) => {
+    const card = event.target.closest(".licenses__card");
+    if (!card || (dragged && event.detail > 0) || licenseDialog.open) return;
+    dialogTitle.textContent = card.querySelector("h3").textContent;
+    const hasSample = card.hasAttribute("data-license-sample");
+    documentSample.hidden = !hasSample;
+    unavailable.hidden = hasSample;
+    licenseDialog.showModal();
+  });
+  licenseDialog.addEventListener("click", (event) => {
+    if (event.target !== licenseDialog) return;
+    const bounds = licenseDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) licenseDialog.close();
+  });
   cards.addEventListener("scroll", recenterNativeScroll, { passive: true });
   cards.addEventListener("pointerdown", startDrag);
-  cards.addEventListener("pointermove", dragCards);
-  cards.addEventListener("pointerup", finishDrag);
+  window.addEventListener("pointermove", dragCards);
+  window.addEventListener("pointerup", finishDrag);
+  window.addEventListener("pointercancel", finishDrag);
   cards.addEventListener("lostpointercapture", finishDrag);
   cards.addEventListener("wheel", event => {
     if (!event.deltaX && !event.shiftKey) return;

@@ -1320,13 +1320,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .licenses__cards[data-license-moving] { scroll-snap-type: none; }
 @media (hover: hover) and (pointer: fine) {
   .licenses__cards { cursor: grab; user-select: none; }
-  .licenses__cards[data-license-dragging] { cursor: grabbing; }
+  .licenses__cards[data-license-dragging] :is(.licenses__card, .licenses__card-trigger) { cursor: grabbing; }
 }
 .licenses__card {
   display: flex;
   flex: 0 0 var(--license-card-width);
   min-width: 0;
   scroll-snap-align: start;
+  cursor: pointer;
 }
 .licenses__card-surface {
   position: relative;
@@ -1354,6 +1355,82 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .licenses__card-info { display: flex; flex-direction: column; gap: 16px; }
 .licenses__card h3 { margin: 0; font: inherit; font-weight: 500; }
 .licenses__card h3, .licenses__card p { text-box: trim-both cap alphabetic; }
+.licenses__card-trigger {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: inherit;
+}
+.licenses__card-trigger:focus-visible { outline-offset: -3px; }
+
+html:has(.license-dialog[open]) { overflow: hidden; }
+.license-dialog {
+  width: min(490px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+  border: 0;
+  border-radius: 6px;
+  color: #000;
+  background: #fff;
+  overscroll-behavior: contain;
+  font-optical-sizing: none;
+}
+.license-dialog::backdrop {
+  background: rgb(139 139 139 / 60%);
+  backdrop-filter: blur(3.5px);
+}
+.license-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 124px;
+  padding-bottom: 20px;
+  background: url("assets/licenses/dialog-divider.svg") bottom / 100% auto no-repeat;
+}
+.license-dialog__header h2 {
+  max-width: 321px;
+  font-size: clamp(24px, 5vw, 30px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+  text-box: trim-both cap alphabetic;
+}
+.license-dialog__close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #000;
+  border-radius: 2px;
+  background: #fff;
+  cursor: pointer;
+}
+.license-dialog__close img { display: block; }
+.license-dialog__document {
+  display: grid;
+  justify-items: center;
+  margin-top: 20px;
+  padding: 40px clamp(12px, 5vw, 35px) 65px;
+  border-radius: 6px;
+  background: #f7f7f7;
+}
+.license-dialog__document img { display: block; max-width: 100%; height: auto; }
+.license-dialog__document p { padding-block: 36px; text-align: center; }
+
+@media (min-height: 900px) {
+  .license-dialog { translate: 0 -10px; }
+}
+@media (max-width: 600px) {
+  .license-dialog { padding: 16px; }
+  .license-dialog__header { min-height: 76px; }
+  .license-dialog__document { padding-block: 20px 30px; }
+}
 
 @media (min-width: 601px) {
   .licenses__layout { --license-card-width: calc((100% - var(--license-gap)) / 2); }
