@@ -4,8 +4,8 @@ if (licenses) {
   const cards = licenses.querySelector("[data-license-cards]");
   const previous = licenses.querySelector("[data-license-previous]");
   const next = licenses.querySelector("[data-license-next]");
-  const pause = licenses.querySelector("[data-license-pause]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const autoplaySpeed = 60; // Pixels per second.
   const originals = [...cards.children];
   const count = originals.length;
 
@@ -46,7 +46,6 @@ if (licenses) {
   let inView = false;
   let hovered = false;
   let touchPointer;
-  let paused = false;
 
   const wrapIndex = value => ((value % count) + count) % count;
   const smoothStep = value => value * value * (3 - 2 * value);
@@ -69,16 +68,16 @@ if (licenses) {
   }
 
   function tickAutoplay(time) {
-    const elapsed = Math.min(50, time - autoTime);
+    const elapsed = Math.min(50, time - autoTime) / 1000;
     autoTime = time;
-    autoPosition = wrap(autoPosition + elapsed * 0.03);
+    autoPosition = wrap(autoPosition + elapsed * autoplaySpeed);
     cards.scrollLeft = autoPosition;
     cards.style.setProperty("--license-auto-offset", `${cards.scrollLeft - autoPosition}px`);
     autoFrame = requestAnimationFrame(tickAutoplay);
   }
 
   function syncAutoplay() {
-    const active = inView && !document.hidden && !reducedMotion.matches && !paused &&
+    const active = inView && !document.hidden && !reducedMotion.matches &&
       !hovered && !drag && touchPointer === undefined && frame === undefined && autoTimer === undefined;
     if (!active) {
       stopAutoplay();
@@ -100,12 +99,6 @@ if (licenses) {
       syncAutoplay();
     }, 1000);
     syncAutoplay();
-  }
-
-  function updatePauseButton() {
-    pause.hidden = reducedMotion.matches;
-    pause.setAttribute("aria-label", paused ? "Запустить движение карточек" : "Приостановить движение карточек");
-    pause.toggleAttribute("data-paused", paused);
   }
 
   function stopMotion() {
@@ -250,15 +243,9 @@ if (licenses) {
   cards.scrollLeft = loopStart;
   previous.disabled = false;
   next.disabled = false;
-  updatePauseButton();
 
   previous.addEventListener("click", () => moveCard(-1));
   next.addEventListener("click", () => moveCard(1));
-  pause.addEventListener("click", () => {
-    paused = !paused;
-    updatePauseButton();
-    syncAutoplay();
-  });
   cards.addEventListener("pointerenter", event => {
     if (event.pointerType !== "mouse") return;
     hovered = true;
@@ -293,7 +280,6 @@ if (licenses) {
     stopAutoplay();
     settle();
     if (reducedMotion.matches) delete cards.dataset.licenseMarquee;
-    updatePauseButton();
   });
   document.addEventListener("visibilitychange", syncAutoplay);
   const observer = new IntersectionObserver(([entry]) => {
