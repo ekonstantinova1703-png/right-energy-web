@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Райт Энергия — источники бесперебойного питания, батарейные решения и инженерная поддержка.">
     <title>Райт Энергия</title>
-    <link rel="stylesheet" href="styles.css?v=licenses-manual">
+    <link rel="stylesheet" href="styles.css?v=license-dialog">
     <script src="scroll.js" defer></script>
     <script src="main.js?v=header-catalog" defer></script>
     <script src="cover.js?v=catalog-categories" defer></script>
@@ -14,7 +14,7 @@
     <script src="project-list.js?v=project-preview-motion" defer></script>
     <script src="projects.js?v=catalog-category-media" defer></script>
     <script src="image-divider.js?v=image-divider-full-size" defer></script>
-    <script src="licenses.js?v=licenses-manual" defer></script>
+    <script src="licenses.js?v=license-dialog" defer></script>
     <script src="footer.js" defer></script>
   </head>
   <body>
@@ -288,7 +288,7 @@
           </div>
           <div class="licenses__divider" aria-hidden="true" data-node-id="1076:981"></div>
           <ul class="licenses__cards" id="licenses-cards" aria-label="Лицензии и сертификаты" data-license-cards data-node-id="1076:982">
-            <li class="licenses__card" data-node-id="1076:985">
+            <li class="licenses__card" data-node-id="1076:985" data-license-sample>
               <div class="licenses__card-surface">
                 <div class="licenses__card-info">
                   <h3>Сертификат соответствия</h3>
@@ -315,7 +315,7 @@
                 <p>РОСС RU.32079.04СПБ1.ОС14.49904</p>
               </div>
             </li>
-            <li class="licenses__card" data-node-id="1076:1003">
+            <li class="licenses__card" data-node-id="1076:1003" data-license-sample>
               <div class="licenses__card-surface">
                 <div class="licenses__card-info">
                   <h3>Сертификат соответствия</h3>
@@ -449,6 +449,19 @@
         </div>
       </div>
     </footer>
+
+    <dialog class="license-dialog" id="license-dialog" aria-labelledby="license-dialog-title" data-node-id="1392:3925">
+      <form method="dialog" class="license-dialog__header">
+        <h2 id="license-dialog-title" data-node-id="1392:3926">Сертификат соответствия</h2>
+        <button class="license-dialog__close" type="submit" aria-label="Закрыть" autofocus data-node-id="1392:3927">
+          <img src="assets/licenses/dialog-close.svg" width="18" height="18" alt="">
+        </button>
+      </form>
+      <div class="license-dialog__document" data-node-id="1392:3929">
+        <img src="assets/licenses/certificate-sample.png" width="946" height="1400" alt="Образец сертификата соответствия" loading="lazy" decoding="async" hidden data-node-id="1392:3930">
+        <p data-license-unavailable hidden>Документ пока недоступен.</p>
+      </div>
+    </dialog>
 
     <dialog class="preview-dialog" aria-labelledby="preview-title">
       <form method="dialog">
