@@ -16,13 +16,12 @@ if (imageDividerPanel) {
     previousProgress = progress;
     const entrance = 1 - (1 - Math.min(1, progress / 0.5)) ** 2;
     const exit = Math.max(0, (progress - 0.7) / 0.3);
-    const visible = entrance * (1 - exit);
     const titleEntrance = Math.min(1, Math.max(0, (progress - 0.2) / 0.3));
     const titleVisible = 1 - (1 - titleEntrance) ** 2;
 
-    imageDividerPanel.style.setProperty("--image-divider-scale", 0.8 + 0.2 * entrance - 0.1 * exit);
-    imageDividerPanel.style.setProperty("--image-divider-inset", `${20 * (1 - visible)}%`);
-    imageDividerPanel.style.setProperty("--image-divider-opacity", visible);
+    imageDividerPanel.style.setProperty("--image-divider-scale", 0.8 + 0.2 * entrance);
+    imageDividerPanel.style.setProperty("--image-divider-inset", `${20 * (1 - entrance)}%`);
+    imageDividerPanel.style.setProperty("--image-divider-opacity", entrance * (1 - exit));
     imageDividerPanel.style.setProperty("--image-divider-title-opacity", titleVisible * (1 - exit));
     imageDividerPanel.style.setProperty("--image-divider-title-offset", `${25 * (1 - titleVisible)}px`);
     imageDividerPanel.dataset.imageMotion = "";
