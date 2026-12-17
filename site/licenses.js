@@ -5,52 +5,65 @@ if (licenses) {
   const previous = licenses.querySelector("[data-license-previous]");
   const next = licenses.querySelector("[data-license-next]");
   const reducedLicenseMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let scrollTarget;
-  let cardAnimations = [];
+  const surfaces = Array.from(cards.children, (card) => ({
+    element: card.firstElementChild,
+    position: 0,
+    lag: 0.02
+  }));
+  let target;
+  let position = 0;
+  let velocity = 0;
+  let frame;
+  let lastTime;
 
   function updateLicenseControls() {
-    if (scrollTarget !== undefined && Math.abs(cards.scrollLeft - scrollTarget) <= 1) {
-      scrollTarget = undefined;
-    }
-
-    const position = scrollTarget ?? cards.scrollLeft;
-    previous.disabled = position <= 1;
-    next.disabled = position >= cards.scrollWidth - cards.clientWidth - 1;
+    const current = target ?? cards.scrollLeft;
+    previous.disabled = current <= 1;
+    next.disabled = current >= cards.scrollWidth - cards.clientWidth - 1;
   }
 
-  function resetLicenseTarget() {
-    scrollTarget = undefined;
+  function stopLicenseMotion() {
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = undefined;
+    target = undefined;
+    lastTime = undefined;
+    velocity = 0;
+    delete cards.dataset.licenseMoving;
+    for (const surface of surfaces) surface.element.style.removeProperty("transform");
     updateLicenseControls();
   }
 
-  function cancelLicenseMotion() {
-    for (const animation of cardAnimations) animation.cancel();
-    cardAnimations = [];
+  function finishLicenseMotion() {
+    if (target !== undefined) cards.scrollLeft = target;
+    stopLicenseMotion();
   }
 
-  function animateLicenseCards(positions, from, to, direction) {
-    cancelLicenseMotion();
-    if (reducedLicenseMotion.matches) return;
+  function animateLicenseMotion(time) {
+    const elapsed = lastTime === undefined ? 1 / 60 : Math.min(0.05, (time - lastTime) / 1000);
+    lastTime = time;
 
-    const visibleStart = Math.min(from, to);
-    const visibleEnd = Math.max(from, to) + cards.clientWidth;
-    const moving = Array.from(cards.children).filter((card, index) =>
-      positions[index] + card.offsetWidth > visibleStart && positions[index] < visibleEnd
-    );
-    if (direction < 0) moving.reverse();
+    // Critical damping keeps the track moving continuously even when an arrow is pressed again.
+    const response = 8.5;
+    const distance = position - target;
+    const change = (velocity + response * distance) * elapsed;
+    const decay = Math.exp(-response * elapsed);
+    position = target + (distance + change) * decay;
+    velocity = (velocity - response * change) * decay;
+    cards.scrollLeft = position;
+    const scrollPosition = cards.scrollLeft;
 
-    cardAnimations = moving.map((card, index) => {
-      const shift = direction * Math.min(42, card.offsetWidth * (0.05 + index * 0.02));
-      return card.firstElementChild.animate([
-        { transform: "translateX(0)", easing: "ease-out" },
-        { transform: `translateX(${shift}px)`, offset: 0.24, easing: "cubic-bezier(.15, .8, .25, 1)" },
-        { transform: "translateX(0)" }
-      ], { duration: 540, delay: index * 35 });
-    });
+    for (const surface of surfaces) {
+      surface.position += (position - surface.position) * -Math.expm1(-elapsed / surface.lag);
+      surface.element.style.transform = `translateX(${scrollPosition - surface.position}px)`;
+    }
+
+    const settled = Math.abs(position - target) < 0.5 && Math.abs(velocity) < 4;
+    if (settled) finishLicenseMotion();
+    else frame = requestAnimationFrame(animateLicenseMotion);
   }
 
   function moveLicenseCard(direction) {
-    const from = scrollTarget ?? cards.scrollLeft;
+    const from = target ?? cards.scrollLeft;
     const start = cards.firstElementChild.getBoundingClientRect().left;
     const positions = Array.from(cards.children, (card) => card.getBoundingClientRect().left - start);
     const offset = direction > 0
@@ -59,20 +72,34 @@ if (licenses) {
 
     if (offset === undefined) return;
 
-    const destination = Math.min(offset, cards.scrollWidth - cards.clientWidth);
-    scrollTarget = destination;
-    animateLicenseCards(positions, from, destination, direction);
-    cards.scrollTo({ left: destination, behavior: reducedLicenseMotion.matches ? "instant" : "smooth" });
+    target = Math.min(offset, cards.scrollWidth - cards.clientWidth);
+    if (reducedLicenseMotion.matches) {
+      finishLicenseMotion();
+      return;
+    }
+
+    if (frame === undefined) {
+      position = cards.scrollLeft;
+      for (const surface of surfaces) surface.position = position;
+      cards.dataset.licenseMoving = "";
+      frame = requestAnimationFrame(animateLicenseMotion);
+    }
+
+    const edge = direction > 0 ? position : position + cards.clientWidth - 1;
+    const first = positions.findLastIndex((value) => value <= edge);
+    surfaces.forEach((surface, index) => {
+      const order = Math.min(4, Math.max(0, (index - first) * direction));
+      surface.lag = 0.015 + 0.006 * order;
+    });
     updateLicenseControls();
   }
 
   previous.addEventListener("click", () => moveLicenseCard(-1));
   next.addEventListener("click", () => moveLicenseCard(1));
   cards.addEventListener("scroll", updateLicenseControls, { passive: true });
-  cards.addEventListener("scrollend", resetLicenseTarget);
-  cards.addEventListener("pointerdown", resetLicenseTarget, { passive: true });
-  cards.addEventListener("wheel", resetLicenseTarget, { passive: true });
-  window.addEventListener("resize", resetLicenseTarget);
-  reducedLicenseMotion.addEventListener("change", cancelLicenseMotion);
+  cards.addEventListener("pointerdown", stopLicenseMotion, { passive: true });
+  cards.addEventListener("wheel", stopLicenseMotion, { passive: true });
+  window.addEventListener("resize", stopLicenseMotion);
+  reducedLicenseMotion.addEventListener("change", finishLicenseMotion);
   updateLicenseControls();
 }
