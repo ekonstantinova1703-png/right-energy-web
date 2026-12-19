@@ -44,8 +44,10 @@ button { font: inherit; }
 button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offset: 3px; }
 
 .site-header {
-  position: fixed;
-  inset: 20px var(--gutter) auto;
+  --header-top: 20px;
+  --header-inset: var(--gutter);
+  position: absolute;
+  inset: var(--header-top) var(--header-inset) auto;
   z-index: 10;
   display: flex;
   align-items: flex-start;
@@ -53,21 +55,19 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   gap: 20px;
 }
 
-.site-header::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -8px -12px;
-  border-radius: 6px;
-  background: #1b1b1b;
-  opacity: 0;
-  pointer-events: none;
+.header-controls {
+  position: fixed;
+  z-index: 2;
+  inset: var(--header-top) var(--header-inset) auto auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
 }
-.site-header[data-over-page]::before { opacity: 1; }
 
 .brand { flex: 0 0 auto; }
 .brand img { display: block; width: 68px; height: auto; }
 .navigation, .navigation__links, .navigation__primary { display: flex; }
+.navigation__home { display: none; }
 
 .navigation a, .navigation__catalog-toggle, .navigation__action, .menu-toggle {
   font: 500 14px/1.15 "Exo 2", Arial, sans-serif;
@@ -105,12 +105,32 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 }
 .navigation__action {
   flex: 0 0 auto;
-  padding: 0;
+  padding: 0 12px;
+  border: 1px solid transparent;
   background: #fff;
   color: #000;
   white-space: nowrap;
 }
+.site-header[data-over-page] .navigation__action { border-color: #1b1b1b; }
 .navigation__action:is(:hover, :focus-visible) { background: #252525; color: #fff; }
+.menu-toggle {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: #1b1b1b;
+  color: #fff;
+}
+.menu-toggle span {
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+}
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
 .navigation__label {
   display: block;
   overflow: hidden;
@@ -123,20 +143,20 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .navigation__label-copy { position: absolute; inset: 100% 0 auto; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .site-header::before { transition: opacity 180ms ease-out; }
+  .menu-toggle span { transition: transform 240ms ease; }
   .navigation__links :is(a, .navigation__catalog-toggle) { transition: color 350ms ease, opacity 350ms ease; }
   .navigation__catalog-toggle img { transition: transform 180ms ease; }
   .navigation__label-track {
     transition: transform 450ms cubic-bezier(.22, 1, .36, 1);
   }
-  .navigation .navigation__label-track {
+  :is(.navigation, .navigation__action) .navigation__label-track {
     animation: header-label-in 560ms cubic-bezier(.22, 1, .36, 1) var(--label-delay, 80ms) both;
   }
   .navigation__catalog-toggle { --label-delay: 150ms; }
   .navigation__catalog-links { --label-delay: 0ms; }
   .navigation__links > a { --label-delay: 220ms; }
   .navigation__action { --label-delay: 290ms; transition: background-color 450ms ease, color 350ms ease; }
-  :is(.navigation :is(a, button), .catalog-categories__link, .site-footer__action, .site-footer__links a):focus-visible .navigation__label-track {
+  :is(.navigation :is(a, button), .navigation__action, .catalog-categories__link, .site-footer__action, .site-footer__links a):focus-visible .navigation__label-track {
     animation: none;
     transform: translateY(-100%);
     transition-duration: 650ms;
@@ -144,7 +164,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   }
 
   @media (hover: hover) {
-    :is(.navigation :is(a, button), .catalog-categories__link, .site-footer__action, .site-footer__links a):hover .navigation__label-track {
+    :is(.navigation :is(a, button), .navigation__action, .catalog-categories__link, .site-footer__action, .site-footer__links a):hover .navigation__label-track {
       transform: translateY(-100%);
       transition-duration: 650ms;
       transition-timing-function: cubic-bezier(.2, 1, .35, 1);
@@ -159,8 +179,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 @media (min-width: 901px) {
   .site-header {
-    --header-unit: calc(100cqw / 1820);
-    container-type: inline-size;
+    --header-unit: min(calc(94.7916666667vw / 1820), 1px);
+    --header-inset: max(2.6041666667%, calc((100% - 1820px) / 2));
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
@@ -196,6 +216,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .navigation__action {
     width: max(124px, calc(140 * var(--header-unit)));
     min-height: max(32px, calc(36 * var(--header-unit)));
+    padding: 0;
     font-size: max(12px, calc(14 * var(--header-unit)));
   }
 }
@@ -1929,26 +1950,52 @@ html:has(.license-dialog[open]) { overflow: hidden; }
 }
 .ups-dialog__form [role="status"]:empty { display: none; }
 
-@media (max-width: 900px) {
-  .site-header { top: 16px; }
-  .menu-toggle { min-height: 44px; padding-inline: 16px; background: #1b1b1b; color: #fff; }
-  .navigation {
-    position: absolute;
-    inset: calc(100% + 8px) 0 auto auto;
-    width: min(100%, 280px);
-    max-height: calc(100dvh - 76px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 8px;
-    padding: 12px;
-    border-radius: 6px;
-    background: #1b1b1b;
+.site-header[data-compact] .navigation {
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 auto;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--header-top) + 60px) var(--header-inset) 24px;
+  background: #1b1b1b;
+}
+.site-header[data-compact] .navigation[inert] {
+  visibility: hidden;
+  translate: 0 -100%;
+}
+.site-header[data-compact] :is(.navigation__links, .navigation__primary) {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  padding: 0;
+}
+.site-header[data-compact] .navigation :is(a, .navigation__catalog-toggle) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: 100%;
+  font-size: 16px;
+}
+.site-header[data-compact] .navigation__catalog-toggle { justify-content: space-between; }
+.site-header[data-compact] .navigation__catalog-links {
+  position: static;
+  width: auto;
+  padding: 0 0 0 16px;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header[data-compact] .navigation {
+    transition: translate 420ms cubic-bezier(.22, 1, .36, 1);
   }
-  .navigation__links, .navigation__primary { flex-direction: column; }
-  .navigation :is(a, .navigation__catalog-toggle) { display: flex; align-items: center; padding-inline: 8px; }
-  .navigation :is(a, .navigation__catalog-toggle), .navigation__action { min-height: 44px; }
-  .navigation__catalog-toggle { width: 100%; }
-  .navigation .navigation__catalog-links a { padding-inline-start: 20px; }
+  .site-header[data-compact] .navigation[inert] {
+    transition: translate 420ms cubic-bezier(.22, 1, .36, 1), visibility 420ms step-end;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header { --header-top: 16px; }
+  .navigation__action { min-height: 44px; }
 }

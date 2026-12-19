@@ -2,6 +2,7 @@ const siteHeader = document.querySelector(".site-header");
 const hero = document.querySelector("[data-cover]");
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".navigation");
+const homeLink = navigation.querySelector(".navigation__home");
 const catalog = navigation.querySelector(".navigation__catalog");
 const catalogToggle = catalog.querySelector(".navigation__catalog-toggle");
 const catalogLinks = document.getElementById("header-catalog");
@@ -9,6 +10,7 @@ const mobileViewport = window.matchMedia("(max-width: 900px)");
 const dialog = document.querySelector(".preview-dialog");
 const dialogTitle = dialog.querySelector("#preview-title");
 let catalogHovered = false;
+let compactMenu;
 let headerFrame;
 
 function setCatalogOpen(open) {
@@ -18,30 +20,48 @@ function setCatalogOpen(open) {
 
 function setMenuOpen(open) {
   menuToggle.setAttribute("aria-expanded", String(open));
-  navigation.hidden = mobileViewport.matches && !open;
-  if (!open) setCatalogOpen(false);
+  navigation.inert = compactMenu && !open;
+  if (!open) {
+    catalogHovered = false;
+    setCatalogOpen(false);
+  }
 }
 
-function syncMenu() {
-  catalogHovered = false;
-  menuToggle.hidden = !mobileViewport.matches;
-  setMenuOpen(false);
-}
-
-function updateHeaderBackdrop() {
+function updateHeader() {
   headerFrame = undefined;
+  const compact = mobileViewport.matches || siteHeader.getBoundingClientRect().bottom <= 0;
+  if (compact !== compactMenu) {
+    const active = document.activeElement;
+    compactMenu = compact;
+    siteHeader.toggleAttribute("data-compact", compact);
+    menuToggle.hidden = !compact;
+    setMenuOpen(false);
+
+    if (compact && navigation.contains(active)) menuToggle.focus({ preventScroll: true });
+    if (!compact && (active === menuToggle || active === homeLink || catalogLinks.contains(active))) {
+      homeLink.nextElementSibling.focus({ preventScroll: true });
+    }
+  }
+
   siteHeader.toggleAttribute(
     "data-over-page",
-    hero.getBoundingClientRect().bottom <= siteHeader.getBoundingClientRect().bottom + 8
+    hero.getBoundingClientRect().bottom <= siteHeader.querySelector(".header-controls").getBoundingClientRect().bottom
   );
 }
 
-function scheduleHeaderBackdrop() {
-  headerFrame ??= requestAnimationFrame(updateHeaderBackdrop);
+function scheduleHeader() {
+  headerFrame ??= requestAnimationFrame(updateHeader);
 }
 
-menuToggle.addEventListener("click", () => {
-  setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+menuToggle.addEventListener("click", (event) => {
+  const open = menuToggle.getAttribute("aria-expanded") !== "true";
+  setMenuOpen(open);
+  if (open && event.detail === 0) homeLink.focus({ preventScroll: true });
+});
+siteHeader.addEventListener("focusout", (event) => {
+  if (menuToggle.getAttribute("aria-expanded") === "true" && !siteHeader.contains(event.relatedTarget)) {
+    setMenuOpen(false);
+  }
 });
 catalog.addEventListener("pointerenter", (event) => {
   if (mobileViewport.matches || event.pointerType !== "mouse") return;
@@ -58,16 +78,21 @@ catalog.addEventListener("focusout", (event) => {
 });
 catalogToggle.addEventListener("click", () => setCatalogOpen(catalogLinks.hidden));
 document.addEventListener("click", (event) => {
+  if (menuToggle.getAttribute("aria-expanded") === "true" &&
+      (!siteHeader.contains(event.target) || event.target.closest(".navigation a, .navigation__action"))) {
+    if (navigation.contains(document.activeElement)) menuToggle.focus({ preventScroll: true });
+    setMenuOpen(false);
+  }
+
   if (!catalog.contains(event.target) && !catalogLinks.hidden) {
     setCatalogOpen(false);
   }
 });
-mobileViewport.addEventListener("change", syncMenu);
-syncMenu();
-window.addEventListener("scroll", scheduleHeaderBackdrop, { passive: true });
-window.addEventListener("resize", scheduleHeaderBackdrop);
-window.addEventListener("pageshow", scheduleHeaderBackdrop);
-scheduleHeaderBackdrop();
+mobileViewport.addEventListener("change", scheduleHeader);
+window.addEventListener("scroll", scheduleHeader, { passive: true });
+window.addEventListener("resize", scheduleHeader);
+window.addEventListener("pageshow", scheduleHeader);
+updateHeader();
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape" || dialog.open) return;
