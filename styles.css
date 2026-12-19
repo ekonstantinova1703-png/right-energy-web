@@ -1415,6 +1415,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 }
 .licenses__card-surface {
   position: relative;
+  isolation: isolate;
   display: flex;
   width: 100%;
   flex-direction: column;
@@ -1428,24 +1429,44 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   letter-spacing: -.04em;
   overflow-wrap: anywhere;
   color: var(--license-card-ink, #000);
-  background: var(--license-card-fill, transparent);
+  background: transparent;
 }
 .licenses__card-surface:has(.licenses__card-trigger:focus-visible) {
   --license-card-ink: #fff;
-  --license-card-fill: #000;
 }
 @media (hover: hover) {
   .licenses__card-surface:hover {
     --license-card-ink: #fff;
-    --license-card-fill: #000;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .licenses__card-surface { transition: color 180ms ease, background-color 180ms ease; }
+  .licenses__card-surface { transition: color 520ms cubic-bezier(.22, 1, .36, 1); }
+}
+.licenses__card-surface::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: right center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .licenses__card-surface::after { transition: transform 520ms cubic-bezier(.22, 1, .36, 1); }
+}
+@media (hover: hover) {
+  .licenses__card-surface:hover::after { transform: scaleX(1); transform-origin: left center; }
+}
+.licenses__card-surface:has(.licenses__card-trigger:focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: left center;
 }
 .licenses__card-surface::before {
   content: "";
   position: absolute;
+  z-index: 3;
   inset: 0;
   border: 1px dashed #c9c9c9;
   border-radius: inherit;
@@ -1454,8 +1475,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .licenses__card-info { display: flex; flex-direction: column; gap: 16px; }
 .licenses__card h3 { margin: 0; font: inherit; font-weight: 500; }
 .licenses__card h3, .licenses__card p { text-box: trim-both cap alphabetic; }
+.licenses__card-surface > :not(.licenses__card-trigger) { position: relative; z-index: 1; }
 .licenses__card-trigger {
   position: absolute;
+  z-index: 2;
   inset: 0;
   padding: 0;
   border: 0;
@@ -1476,11 +1499,24 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   background: #fff;
   overscroll-behavior: contain;
   font-optical-sizing: none;
+  opacity: 0;
+  transform: translateY(12px) scale(.97);
+  transition: opacity 320ms ease,
+    transform 420ms cubic-bezier(.22, 1, .36, 1),
+    display 420ms allow-discrete,
+    overlay 420ms allow-discrete;
+}
+.license-dialog[open] { opacity: 1; transform: translateY(0) scale(1); }
+@starting-style {
+  .license-dialog[open] { opacity: 0; transform: translateY(12px) scale(.97); }
 }
 .license-dialog::backdrop {
   background: rgb(139 139 139 / 60%);
   backdrop-filter: blur(3.5px);
+  opacity: 0;
+  transition: opacity 320ms ease;
 }
+.license-dialog[open]::backdrop { opacity: 1; }
 .license-dialog__header {
   display: flex;
   align-items: flex-start;
@@ -1514,7 +1550,15 @@ html:has(.license-dialog[open]) { overflow: hidden; }
 .license-dialog__close img { display: block; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .license-dialog__close img { transition: transform 220ms ease; }
-  .license-dialog__close:hover img { transform: rotate(45deg); }
+  .license-dialog__close:hover img { transform: rotate(90deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .license-dialog__close:focus-visible img { transition: transform 220ms ease; }
+  .license-dialog__close:focus-visible img { transform: rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .license-dialog { transition: none; transform: none; }
+  .license-dialog::backdrop { transition: none; }
 }
 .license-dialog__document {
   display: grid;
