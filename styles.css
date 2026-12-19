@@ -566,7 +566,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .image-feature__layout {
   --feature-unit: calc(100cqw / 1920);
   --feature-footer: calc(30 * var(--feature-unit));
-  --feature-base-height: max(344px, calc(1030 * var(--feature-unit)));
+  --feature-base-height: max(344px, 100svh + var(--feature-footer), calc(1030 * var(--feature-unit)));
   --feature-image-height: calc(var(--feature-base-height) - var(--feature-footer));
   --feature-label-start: max(12px, var(--feature-footer));
   position: relative;
@@ -583,8 +583,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 }
 
 .image-feature__labels {
-  position: sticky;
-  top: var(--feature-label-start);
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
