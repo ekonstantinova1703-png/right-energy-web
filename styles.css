@@ -1142,7 +1142,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   }
   .project-list__header p { max-width: calc(215 * var(--list-unit)); font-size: calc(18 * var(--list-unit)); }
   .project-list h2 { font-size: calc(48 * var(--list-unit)); }
-  .project-list__table-wrap { margin-top: calc(206 * var(--list-unit)); }
+  .project-list__table-wrap { margin-top: calc(150 * var(--list-unit)); }
   .project-list__sector { width: 50%; }
   .project-list__year { width: calc(100 * var(--list-unit)); }
   .project-list th {
