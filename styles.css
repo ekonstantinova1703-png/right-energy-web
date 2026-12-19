@@ -299,6 +299,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 .hero h1, .image-divider h2 {
   font-size: clamp(30px, 8.6vw, 60px);
+}
+.hero h1, .image-divider h2, .site-footer__cta h2 {
   font-weight: 600;
   line-height: .9;
   letter-spacing: -.04em;
@@ -1372,7 +1374,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   background: transparent;
   cursor: pointer;
 }
-.licenses__controls button:is(:hover, :focus-visible) {
+:is(.licenses__controls, .testimonials__arrows) button:is(:hover, :focus-visible) {
   border-color: #fff;
   background: #000;
 }
@@ -1383,7 +1385,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   height: auto;
   transition: filter 250ms ease;
 }
-.licenses__controls button:is(:hover, :focus-visible) img { filter: invert(1); }
+:is(.licenses__controls, .testimonials__arrows) button:is(:hover, :focus-visible) img { filter: invert(1); }
 .licenses__previous img { transform: translateX(calc(-.4765625 * var(--licenses-unit))) rotate(90deg); }
 .licenses__next img { transform: scaleX(-1) rotate(90deg); }
 
@@ -1714,7 +1716,6 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   background: #fff;
   cursor: pointer;
 }
-.testimonials__arrows button:hover { background: #f0f0f0; }
 .testimonials__arrows img { display: block; transform: rotate(90deg); }
 .testimonials__arrows button:last-child img { transform: rotate(-90deg); }
 
@@ -1797,17 +1798,16 @@ html:has(.license-dialog[open]) { overflow: hidden; }
 }
 .site-footer__top img { display: block; transform: scaleY(-1); }
 .site-footer__top:hover { background: rgb(255 255 255 / 15%); }
-.site-footer__cta { grid-column: 1 / -1; font-optical-sizing: none; }
+.site-footer__cta { grid-column: 1 / -1; }
 .site-footer__cta h2 {
   max-width: 641px;
-  font: 600 clamp(36px, 6vw, 60px)/1.02 Inter, Arial, sans-serif;
-  letter-spacing: -.06em;
-  text-box: trim-both cap alphabetic;
+  font-size: clamp(36px, 6vw, 60px);
 }
 .site-footer__cta p {
   max-width: 512px;
   margin-top: 24px;
   font: 400 clamp(16px, 2vw, 20px)/1.15 Inter, Arial, sans-serif;
+  font-optical-sizing: none;
   letter-spacing: -.05em;
   text-box: trim-both cap alphabetic;
 }
@@ -1840,7 +1840,9 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   text-transform: uppercase;
 }
 .site-footer__details-column { display: grid; gap: 12px; }
-.site-footer__details p, .site-footer__privacy { text-box: trim-both cap alphabetic; }
+.site-footer__details p, .site-footer__tax span, .site-footer__privacy span {
+  text-box: trim-both cap alphabetic;
+}
 .site-footer__location, .site-footer__links { font: 500 14px/1.15 "Exo 2", Arial, sans-serif; }
 .site-footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; color: #d3d8df; }
 .site-footer__links a { color: inherit; text-decoration: none; white-space: nowrap; }
@@ -1864,6 +1866,7 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   text-transform: inherit;
   cursor: pointer;
 }
+.site-footer__privacy span { display: block; }
 .site-footer__privacy:is(:hover, :focus-visible) { color: #fff; }
 
 @media (min-width: 1050px) {
@@ -1897,19 +1900,28 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   }
   .site-footer__details {
     grid-template-columns: 911fr 388fr 337fr 185fr;
-    gap: 0;
+    grid-template-rows: auto auto;
+    align-content: start;
+    gap: calc(20 * var(--footer-unit)) 0;
     min-height: calc(110 * var(--footer-unit));
     padding: calc(37 * var(--footer-unit)) calc(50 * var(--footer-unit)) 0 calc(49 * var(--footer-unit));
     font-size: calc(16 * var(--footer-unit));
   }
-  .site-footer__details-column { gap: calc(20 * var(--footer-unit)); }
+  .site-footer__details-column {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: normal;
+  }
   .site-footer__location, .site-footer__links {
     height: calc(10 * var(--footer-unit));
     font-size: calc(14 * var(--footer-unit));
   }
   .site-footer__links { flex-wrap: nowrap; gap: calc(20 * var(--footer-unit)); }
   .site-footer__tax { gap: calc(17 * var(--footer-unit)); }
-  .site-footer__privacy { margin-top: calc(30 * var(--footer-unit)); }
+  .site-footer__privacy {
+    grid-column: 4;
+    grid-row: 2;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
