@@ -1699,6 +1699,7 @@ html:has(.license-dialog[open]) { overflow: hidden; }
 
 .site-footer {
   container-type: inline-size;
+  margin-block-start: 180px;
   overflow: clip;
   border-radius: 3px 3px 0 0;
   background: #000;
