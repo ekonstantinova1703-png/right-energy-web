@@ -1280,6 +1280,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   width: calc(var(--logo-width) * var(--divider-logo-unit));
   max-width: 100%;
   height: auto;
+  filter: brightness(0);
 }
 @media (max-width: 480px) {
   .image-divider__logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1309,17 +1310,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .image-divider__panel[data-image-motion] .image-divider__media {
     transform: scale(var(--image-divider-scale, 1));
     clip-path: inset(var(--image-divider-inset, 0%));
-    opacity: var(--image-divider-opacity, 1);
+    opacity: var(--image-divider-entrance-opacity, 1);
+  }
+  .image-divider__panel[data-image-motion] .image-divider__background {
+    opacity: var(--image-divider-background-opacity, 1);
   }
   .image-divider__panel[data-image-motion] h2 {
     opacity: var(--image-divider-title-opacity, 1);
     transform: translateY(var(--image-divider-title-offset, 0px)) scale(var(--image-divider-title-scale, 1));
     transform-origin: left top;
-  }
-  .image-divider__logos {
-    opacity: calc(1 - var(--divider-logo-exit, 0));
-    transform: translateY(calc(max(48px, 100 * var(--divider-unit)) * var(--divider-logo-exit, 0)))
-      scale(calc(1 - .2 * var(--divider-logo-exit, 0)));
   }
 }
 
