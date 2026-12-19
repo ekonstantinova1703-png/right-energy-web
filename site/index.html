@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Райт Энергия — источники бесперебойного питания, батарейные решения и инженерная поддержка.">
     <title>Райт Энергия</title>
-    <link rel="stylesheet" href="styles.css?v=footer-gap-180">
+    <link rel="stylesheet" href="styles.css?v=fixed-header-cover">
     <script src="scroll.js" defer></script>
-    <script src="main.js?v=header-catalog" defer></script>
+    <script src="main.js?v=fixed-header-cover" defer></script>
     <script src="cover.js?v=testimonials-reveal" defer></script>
     <script src="about.js?v=testimonials-reveal" defer></script>
     <script src="about-image.js?v=about-image-label-gap" defer></script>
@@ -18,40 +18,46 @@
     <script src="footer.js?v=footer-updated" defer></script>
   </head>
   <body>
+    <header class="site-header" role="banner" data-node-id="1391:3867">
+      <a class="brand" href="#home">
+        <img src="assets/header-logo.svg" width="85" height="50" alt="Райт Энергия — на главную">
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Меню</button>
+      <div class="navigation" id="navigation">
+        <nav class="navigation__links" aria-label="Основная навигация">
+          <div class="navigation__primary">
+            <a href="about.html" data-node-id="1391:3893">
+              <span class="navigation__label"><span class="navigation__label-track">О компании<span class="navigation__label-copy" aria-hidden="true">О компании</span></span></span>
+            </a>
+            <div class="navigation__catalog">
+              <button class="navigation__catalog-toggle" type="button" aria-controls="header-catalog" aria-expanded="false" data-node-id="1391:3894">
+                <span class="navigation__label"><span class="navigation__label-track">Каталог<span class="navigation__label-copy" aria-hidden="true">Каталог</span></span></span>
+                <img src="assets/header-catalog-chevron.svg" width="12" height="12" alt="" data-node-id="1391:3892">
+              </button>
+              <div class="navigation__catalog-links" id="header-catalog" hidden>
+                <a href="catalog-ups.html" data-node-id="1391:3895">
+                  <span class="navigation__label"><span class="navigation__label-track">ИБП<span class="navigation__label-copy" aria-hidden="true">ИБП</span></span></span>
+                </a>
+                <a href="catalog-battery-modules.html" data-node-id="1391:3896">
+                  <span class="navigation__label"><span class="navigation__label-track">Батарейные модули<span class="navigation__label-copy" aria-hidden="true">Батарейные модули</span></span></span>
+                </a>
+                <a href="catalog-battery-cabinets.html" data-node-id="1391:3897">
+                  <span class="navigation__label"><span class="navigation__label-track">Батарейные шкафы<span class="navigation__label-copy" aria-hidden="true">Батарейные шкафы</span></span></span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="contacts.html" data-node-id="1391:3889">
+            <span class="navigation__label"><span class="navigation__label-track">Контакты<span class="navigation__label-copy" aria-hidden="true">Контакты</span></span></span>
+          </a>
+        </nav>
+        <button class="navigation__action" type="button" data-preview="Подобрать ИБП" data-node-id="1391:3890">
+          <span class="navigation__label"><span class="navigation__label-track">Подобрать ИБП<span class="navigation__label-copy" aria-hidden="true">Подобрать ИБП</span></span></span>
+        </button>
+      </div>
+    </header>
     <main id="home">
       <section class="hero" aria-labelledby="hero-title" data-node-id="1057:942" data-cover>
-        <header class="site-header" role="banner" data-node-id="1391:3867">
-          <a class="brand" href="#home">
-            <img src="assets/header-logo.svg" width="85" height="50" alt="Райт Энергия — на главную">
-          </a>
-          <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Меню</button>
-          <div class="navigation" id="navigation">
-            <nav class="navigation__links" aria-label="Основная навигация">
-              <div class="navigation__primary">
-                <a href="about.html" data-node-id="1391:3893">
-                  <span class="navigation__label"><span class="navigation__label-track">О компании<span class="navigation__label-copy" aria-hidden="true">О компании</span></span></span>
-                </a>
-                <div class="navigation__catalog">
-                  <button class="navigation__catalog-toggle" type="button" aria-controls="header-catalog" aria-expanded="false" data-node-id="1391:3894">
-                    <span class="navigation__label"><span class="navigation__label-track">Каталог<span class="navigation__label-copy" aria-hidden="true">Каталог</span></span></span>
-                    <img src="assets/header-catalog-chevron.svg" width="12" height="12" alt="" data-node-id="1391:3892">
-                  </button>
-                  <div class="navigation__catalog-links" id="header-catalog" hidden>
-                    <a href="catalog-ups.html" data-node-id="1391:3895">ИБП</a>
-                    <a href="catalog-battery-modules.html" data-node-id="1391:3896">Батарейные модули</a>
-                    <a href="catalog-battery-cabinets.html" data-node-id="1391:3897">Батарейные шкафы</a>
-                  </div>
-                </div>
-              </div>
-              <a href="contacts.html" data-node-id="1391:3889">
-                <span class="navigation__label"><span class="navigation__label-track">Контакты<span class="navigation__label-copy" aria-hidden="true">Контакты</span></span></span>
-              </a>
-            </nav>
-            <button class="navigation__action" type="button" data-preview="Подобрать ИБП" data-node-id="1391:3890">
-              <span class="navigation__label"><span class="navigation__label-track">Подобрать ИБП<span class="navigation__label-copy" aria-hidden="true">Подобрать ИБП</span></span></span>
-            </button>
-          </div>
-        </header>
         <div class="hero__media" aria-hidden="true" data-node-id="1057:943">
           <div class="hero__frame is-current" data-cover-frame></div>
           <div class="hero__frame" data-cover-frame></div>
