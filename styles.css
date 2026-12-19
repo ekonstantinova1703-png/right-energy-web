@@ -464,12 +464,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   align-self: flex-end;
   order: -1;
   gap: 16px;
-  width: min(253px, 100%);
+  width: min(219px, 100%);
 }
 
 .about__placeholder {
   width: 100%;
-  aspect-ratio: 253 / 313;
+  aspect-ratio: 219 / 313;
   border-radius: 8px;
   background: #d9d9d9;
 }
@@ -506,7 +506,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     align-self: flex-start;
     order: 0;
     gap: calc(20 * var(--about-unit));
-    width: calc(253 * var(--about-unit));
+    width: calc(219 * var(--about-unit));
   }
   .about__placeholder { border-radius: calc(8 * var(--about-unit)); }
   .about__caption {
