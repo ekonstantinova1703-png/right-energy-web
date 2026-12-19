@@ -12,26 +12,26 @@ function animateProjectCount(number, reducedMotion) {
     [...number.closest(".completed-projects__values").querySelectorAll("[data-digit]")]
       .map((glyph) => [glyph.dataset.digit, glyph])
   );
+  const steps = Array.from({ length: total }, (_, value) => String(value))
+    .filter((value) => [...value].every((digit) => glyphs.has(digit)));
+  if (!steps.length) {
+    delete number.dataset.projectMotion;
+    return;
+  }
   let currentValue;
 
   function draw(value) {
     if (value === currentValue) return;
     currentValue = value;
-    const digits = [...String(value)].map((digit) => {
-      const glyph = glyphs.get(digit);
-      if (glyph) {
-        const copy = glyph.cloneNode();
-        copy.removeAttribute("data-node-id");
-        return copy;
-      }
-      const text = document.createElement("span");
-      text.textContent = digit;
-      return text;
+    const digits = [...value].map((digit) => {
+      const copy = glyphs.get(digit).cloneNode();
+      copy.removeAttribute("data-node-id");
+      return copy;
     });
     counting.replaceChildren(...digits);
   }
 
-  draw(0);
+  draw(steps[0]);
   number.append(counting);
 
   const duration = 850;
@@ -45,8 +45,7 @@ function animateProjectCount(number, reducedMotion) {
       return;
     }
 
-    const eased = 1 - (1 - progress) ** 3;
-    draw(Math.floor(total * eased));
+    draw(steps[Math.min(steps.length - 1, Math.floor(steps.length * progress))]);
     requestAnimationFrame(tick);
   }
 

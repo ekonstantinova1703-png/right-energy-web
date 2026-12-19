@@ -673,11 +673,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   position: relative;
   width: calc(var(--metric-width) * var(--metric-unit));
   height: calc(73 * var(--metric-unit));
-  font-size: calc(100 * var(--metric-unit));
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -.06em;
-  white-space: nowrap;
 }
 .completed-projects__number--devices { --metric-width: 170; }
 .completed-projects__digits { position: absolute; inset: 0; }
@@ -746,7 +741,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   gap: calc(5 * var(--metric-unit));
   padding-inline-start: calc(6 * var(--metric-unit));
 }
-.completed-projects__counting span { text-box: trim-both cap alphabetic; }
 
 @keyframes projects-divider-in {
   from { clip-path: inset(0 100% 0 0); }
