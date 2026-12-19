@@ -1223,6 +1223,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .image-divider__media {
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
   min-width: 0;
   padding: 32px var(--gutter) max(32px, calc(70 * var(--divider-unit)));
   color: #fff;
@@ -1235,13 +1239,42 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   background: #d9d9d9;
 }
 
+.image-divider__logos {
+  --divider-logo-unit: max(.6px, var(--divider-unit));
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 18px 12px;
+}
+.image-divider__logos img {
+  display: block;
+  width: calc(var(--logo-width) * var(--divider-logo-unit));
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 480px) {
+  .image-divider__logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (min-width: 901px) {
   .image-divider__media {
-    padding: calc(50 * var(--divider-unit));
+    padding: calc(50 * var(--divider-unit)) calc(50 * var(--divider-unit)) calc(70 * var(--divider-unit));
   }
   .image-divider h2 {
-    width: calc(998 * var(--divider-unit));
+    width: calc(900 * var(--divider-unit));
     font-size: calc(60 * var(--divider-unit));
+  }
+  .image-divider__logos {
+    --divider-logo-unit: var(--divider-unit);
+    display: block;
+    min-height: calc(55 * var(--divider-unit));
+  }
+  .image-divider__logos img {
+    position: absolute;
+    left: calc(var(--logo-x) * var(--divider-unit));
+    top: calc(var(--logo-y) * var(--divider-unit));
   }
 }
 
@@ -1254,6 +1287,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .image-divider__panel[data-image-motion] h2 {
     opacity: var(--image-divider-title-opacity, 1);
     transform: translateY(var(--image-divider-title-offset, 0px));
+  }
+  .image-divider__logos {
+    opacity: calc(1 - var(--divider-logo-exit, 0));
+    transform: translateY(calc(max(48px, 100 * var(--divider-unit)) * var(--divider-logo-exit, 0)))
+      scale(calc(1 - .2 * var(--divider-logo-exit, 0)));
   }
 }
 
