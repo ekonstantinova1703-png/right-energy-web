@@ -58,7 +58,7 @@ if (!reducedProjectMotion.matches && "IntersectionObserver" in window) {
   const elements = document.querySelectorAll(
     ".completed-projects__label, .completed-projects__stat-label, " +
     ".completed-projects__rule, .completed-projects__number, .catalog-categories h2, " +
-    ".catalog-categories__divider, .catalog-categories__link, .project-list h2, " +
+    ".catalog-categories__divider, .project-list h2, " +
     ".project-list__divider, .licenses h2, .licenses__divider, .testimonials__divider, .site-footer__action"
   );
   const observer = new IntersectionObserver((entries) => {
@@ -106,7 +106,7 @@ if (categoryRows.length) {
       }
 
       const { top, height } = row.getBoundingClientRect();
-      const distance = Math.min(height, window.innerHeight * 0.8);
+      const distance = Math.min(height, window.innerHeight * 0.55);
       const progress = (window.innerHeight * 0.55 - top) / distance;
       row.style.setProperty("--category-media-progress", Math.max(0, Math.min(1, progress)));
     }

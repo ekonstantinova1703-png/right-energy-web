@@ -950,6 +950,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     transition: color 350ms ease;
   }
   .catalog-categories__link:is(:hover, :focus-visible) { background: transparent; }
+  .catalog-categories__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .catalog-categories__link:focus-visible .navigation__label-track { transform: none; }
   .catalog-categories__link::before {
     content: "";
     position: absolute;
@@ -961,14 +963,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     transition: background-color 450ms ease;
   }
   .catalog-categories__link:is(:hover, :focus-visible)::before { background: #252525; }
-  .catalog-categories__link[data-project-motion="waiting"]:not(:focus-visible) { opacity: 0; }
-  .catalog-categories__link[data-project-motion="visible"]::before {
-    animation: header-action-in 850ms cubic-bezier(.16, 1, .3, 1) both;
-  }
-  .catalog-categories__link[data-project-motion="visible"]:not(:focus-visible) .navigation__label-track {
-    animation: header-label-in 560ms cubic-bezier(.22, 1, .36, 1) 290ms both;
-  }
-  .catalog-categories__link[data-project-motion="visible"]:focus-visible::before { animation: none; }
 }
 .catalog-categories__product { width: min(100%, 213px); }
 .catalog-categories__product .catalog-categories__count {
@@ -1000,10 +994,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 @media (prefers-reduced-motion: no-preference) {
   .catalog-categories__preview {
-    --category-media-shrink: calc(.2 * (1 - min(1, var(--category-media-progress, .75) / .75)));
+    --category-media-shrink: calc(.2 * (1 - min(1, var(--category-media-progress, .45) / .45)));
   }
   .catalog-categories__photo {
-    --category-media-shrink: calc(.2 * (1 - max(0, (var(--category-media-progress, 1) - .25) / .75)));
+    --category-media-shrink: calc(.2 * (1 - max(0, (var(--category-media-progress, .55) - .1) / .45)));
   }
 }
 
