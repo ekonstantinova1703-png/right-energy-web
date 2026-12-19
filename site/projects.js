@@ -102,13 +102,16 @@ if (categoryRows.length) {
     for (const row of categoryRows) {
       if (reducedProjectMotion.matches) {
         row.style.removeProperty("--category-media-progress");
+        row.style.removeProperty("--category-photo-progress");
         continue;
       }
 
       const { top, height } = row.getBoundingClientRect();
       const distance = Math.min(height, window.innerHeight * 0.55);
       const progress = (window.innerHeight * 0.55 - top) / distance;
-      row.style.setProperty("--category-media-progress", Math.max(0, Math.min(1, progress)));
+      const boundedProgress = Math.max(0, Math.min(1, progress));
+      row.style.setProperty("--category-media-progress", boundedProgress);
+      row.style.setProperty("--category-photo-progress", Math.max(0, Math.min(1, (boundedProgress - 0.1) / 0.45)));
     }
   }
 
