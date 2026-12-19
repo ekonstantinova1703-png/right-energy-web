@@ -1,6 +1,7 @@
 const siteHeader = document.querySelector(".site-header");
 const hero = document.querySelector("[data-cover]");
 const menuToggle = document.querySelector(".menu-toggle");
+const headerAction = document.querySelector(".navigation__action");
 const navigation = document.querySelector(".navigation");
 const homeLink = navigation.querySelector(".navigation__home");
 const catalog = navigation.querySelector(".navigation__catalog");
@@ -34,17 +35,26 @@ function setMenuOpen(open) {
 function updateHeader() {
   headerFrame = undefined;
   const compact = mobileViewport.matches || siteHeader.getBoundingClientRect().bottom <= 0;
+  const scrolled = window.scrollY > 0;
   if (compact !== compactMenu) {
     const active = document.activeElement;
     compactMenu = compact;
     siteHeader.toggleAttribute("data-compact", compact);
-    menuToggle.hidden = !compact;
     setMenuOpen(false);
 
     if (compact && navigation.contains(active)) menuToggle.focus({ preventScroll: true });
     if (!compact && (active === menuToggle || active === homeLink || catalogLinks.contains(active))) {
       homeLink.nextElementSibling.focus({ preventScroll: true });
     }
+  }
+
+  const showMenuToggle = compact && !scrolled;
+  menuToggle.hidden = !showMenuToggle;
+  if (!showMenuToggle) {
+    if (navigation.contains(document.activeElement) || document.activeElement === menuToggle) {
+      headerAction.focus({ preventScroll: true });
+    }
+    setMenuOpen(false);
   }
 
   siteHeader.toggleAttribute(
