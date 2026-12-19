@@ -569,7 +569,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   --feature-base-height: max(344px, calc(1030 * var(--feature-unit)));
   --feature-image-height: calc(var(--feature-base-height) - var(--feature-footer));
   --feature-label-start: max(12px, var(--feature-footer));
-  --feature-label-travel: calc(var(--feature-image-height) + 20px - var(--feature-label-start));
   position: relative;
   min-height: var(--feature-base-height);
   padding: var(--feature-label-start) max(20px, calc(50 * var(--feature-unit))) 0;
@@ -584,7 +583,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 }
 
 .image-feature__labels {
-  position: relative;
+  position: sticky;
+  top: var(--feature-label-start);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
@@ -607,22 +607,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .image-feature__address,
   .image-feature__production { grid-column: 3; grid-row: 1; }
   .image-feature__address { justify-self: start; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .image-feature__layout { padding-block-end: var(--feature-label-travel); }
-  .image-feature__labels {
-    opacity: var(--feature-label-opacity, .3);
-    transform: translateY(calc(var(--feature-label-travel) * var(--feature-label-progress, 0)));
-  }
-  .image-feature__labels[data-scroll-end] {
-    animation: image-feature-label-dissolve 420ms ease 160ms both;
-  }
-}
-
-@keyframes image-feature-label-dissolve {
-  from { opacity: 1; filter: blur(0); }
-  to { opacity: 0; filter: blur(8px); }
 }
 
 .completed-projects {
