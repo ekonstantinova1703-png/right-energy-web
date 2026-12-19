@@ -997,7 +997,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     --category-media-shrink: calc(.2 * (1 - min(1, var(--category-media-progress, .45) / .45)));
   }
   .catalog-categories__photo {
-    --category-media-shrink: calc(.2 * (1 - max(0, (var(--category-media-progress, .55) - .1) / .45)));
+    --category-media-shrink: calc(.2 * (1 - min(1, max(0, (var(--category-media-progress, .55) - .1) / .45))));
   }
 }
 
