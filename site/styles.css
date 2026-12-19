@@ -1342,13 +1342,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 0;
+  border: 1px solid #000;
   border-radius: calc(2 * var(--licenses-unit));
-  background: rgb(0 0 0 / 10%);
+  background: transparent;
   cursor: pointer;
 }
 .licenses__controls button:disabled { cursor: default; }
-.licenses__controls button:not(:disabled):hover { background: rgb(0 0 0 / 18%); }
 .licenses__controls img { display: block; width: calc(18 * var(--licenses-unit)); height: auto; }
 .licenses__previous img { transform: translateX(calc(-.4765625 * var(--licenses-unit))) rotate(90deg); }
 .licenses__next img { transform: scaleX(-1) rotate(90deg); }
@@ -1396,6 +1395,21 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   line-height: 1.2;
   letter-spacing: -.04em;
   overflow-wrap: anywhere;
+  color: var(--license-card-ink, #000);
+  background: var(--license-card-fill, transparent);
+}
+.licenses__card-surface:has(.licenses__card-trigger:focus-visible) {
+  --license-card-ink: #fff;
+  --license-card-fill: #000;
+}
+@media (hover: hover) {
+  .licenses__card-surface:hover {
+    --license-card-ink: #fff;
+    --license-card-fill: #000;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .licenses__card-surface { transition: color 180ms ease, background-color 180ms ease; }
 }
 .licenses__card-surface::before {
   content: "";
@@ -1498,7 +1512,7 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   .licenses__layout {
     --licenses-unit: calc(100cqw / 1920);
     --license-card-width: calc((100% - 2 * var(--license-gap)) / 3);
-    padding: calc(200 * var(--licenses-unit)) calc(50 * var(--licenses-unit)) 0;
+    padding: calc(300 * var(--licenses-unit)) calc(50 * var(--licenses-unit)) 0;
   }
   .licenses__header {
     grid-template-columns: 1372fr 448fr;
@@ -1510,7 +1524,7 @@ html:has(.license-dialog[open]) { overflow: hidden; }
     width: calc(356 * var(--licenses-unit));
     font-size: calc(18 * var(--licenses-unit));
   }
-  .licenses__controls { margin-block: calc(133 * var(--licenses-unit)) calc(20 * var(--licenses-unit)); }
+  .licenses__controls { margin-block: calc(170 * var(--licenses-unit)) calc(20 * var(--licenses-unit)); }
   .licenses__controls button {
     width: calc(28 * var(--licenses-unit));
     height: calc(28 * var(--licenses-unit));
