@@ -28,3 +28,9 @@
 
 - Изменены `site/image-divider.js`, `site/styles.css` и `site/index.html`.
 - [Превью блока](https://ekonstantinova1703-png.github.io/right-energy-web/?v=readable-partner-logos#image-divider).
+
+## Уточнение
+
+Восстановлен белый цвет исходных SVG. Логотипы сохраняют полную непрозрачность и размер в положении со скриншота. Когда верх ряда достигает 24 px от верхней границы окна, ряд плавно уменьшается и затухает до выхода из кадра.
+
+В Chrome проверены шесть размеров окна, промежуточный масштаб и прозрачность, обратная прокрутка и режим снижения движения. [Обновлённое превью](https://ekonstantinova1703-png.github.io/right-energy-web/?v=partner-logos-late-exit#image-divider).
