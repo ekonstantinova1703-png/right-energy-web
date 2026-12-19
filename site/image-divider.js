@@ -1,6 +1,7 @@
 const imageDividerPanel = document.querySelector(".image-divider__panel");
+const licensesSection = document.querySelector(".licenses");
 
-if (imageDividerPanel) {
+if (imageDividerPanel && licensesSection) {
   const reducedImageDividerMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let frame;
   let previousProgress;
@@ -19,7 +20,8 @@ if (imageDividerPanel) {
     const titleEntrance = Math.min(1, Math.max(0, (progress - 0.2) / 0.3));
     const titleVisible = 1 - (1 - titleEntrance) ** 2;
     const titleScroll = Math.min(1, Math.max(0, -bounds.top / (bounds.height * 0.15)));
-    const logoExit = Math.min(1, Math.max(0, -bounds.top / (bounds.height * 0.6)));
+    const licenseBounds = licensesSection.getBoundingClientRect();
+    const logoExit = Math.min(1, Math.max(0, (innerHeight - licenseBounds.top) / innerHeight));
 
     imageDividerPanel.style.setProperty("--image-divider-scale", 0.8 + 0.2 * entrance);
     imageDividerPanel.style.setProperty("--image-divider-inset", `${20 * (1 - entrance)}%`);
