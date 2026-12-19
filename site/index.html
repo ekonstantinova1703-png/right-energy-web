@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Райт Энергия — источники бесперебойного питания, батарейные решения и инженерная поддержка.">
     <title>Райт Энергия</title>
-    <link rel="stylesheet" href="styles.css?v=licenses-icomat-sweep-dialog">
+    <link rel="stylesheet" href="styles.css?v=licenses-gradient-panel">
     <script src="scroll.js" defer></script>
     <script src="main.js?v=header-cta-scroll" defer></script>
     <script src="cover.js?v=testimonials-reveal" defer></script>
@@ -15,7 +15,7 @@
     <script src="projects.js?v=catalog-photo-motion-clamped" defer></script>
     <script src="image-divider.js?v=logos-exit-at-licenses" defer></script>
     <script src="vendor/gsap-3.15.1.min.js" defer></script>
-    <script src="licenses.js?v=icomat-hover-popup" defer></script>
+    <script src="licenses.js?v=licenses-panel-motion" defer></script>
     <script src="footer.js?v=footer-updated" defer></script>
   </head>
   <body>
@@ -484,15 +484,18 @@
     </footer>
 
     <dialog class="license-dialog" id="license-dialog" aria-labelledby="license-dialog-title" data-node-id="1392:3925">
-      <form method="dialog" class="license-dialog__header">
-        <h2 id="license-dialog-title" tabindex="-1" autofocus data-node-id="1392:3926">Сертификат соответствия</h2>
-        <button class="license-dialog__close" type="button" aria-label="Закрыть" data-node-id="1392:3927">
-          <img src="assets/licenses/dialog-close.svg" width="18" height="18" alt="">
-        </button>
-      </form>
-      <div class="license-dialog__document" data-node-id="1392:3929">
-        <img src="assets/licenses/certificate-sample.png" width="946" height="1400" alt="Образец сертификата соответствия" loading="lazy" decoding="async" hidden data-node-id="1392:3930">
-        <p data-license-unavailable hidden>Документ пока недоступен.</p>
+      <div class="license-dialog__panel" aria-hidden="true"></div>
+      <div class="license-dialog__inner">
+        <form method="dialog" class="license-dialog__header">
+          <h2 id="license-dialog-title" tabindex="-1" autofocus data-node-id="1392:3926">Сертификат соответствия</h2>
+          <button class="license-dialog__close" type="button" aria-label="Закрыть" data-node-id="1392:3927">
+            <img src="assets/licenses/dialog-close.svg" width="18" height="18" alt="">
+          </button>
+        </form>
+        <div class="license-dialog__document" data-node-id="1392:3929">
+          <img src="assets/licenses/certificate-sample.png" width="946" height="1400" alt="Образец сертификата соответствия" loading="lazy" decoding="async" hidden data-node-id="1392:3930">
+          <p data-license-unavailable hidden>Документ пока недоступен.</p>
+        </div>
       </div>
     </dialog>
 
