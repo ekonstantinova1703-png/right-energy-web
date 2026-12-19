@@ -8,7 +8,30 @@ function animateProjectCount(number, reducedMotion) {
   const counting = document.createElement("span");
   counting.className = "completed-projects__counting";
   counting.setAttribute("aria-hidden", "true");
-  counting.textContent = "0";
+  const glyphs = new Map(
+    [...number.closest(".completed-projects__values").querySelectorAll("[data-digit]")]
+      .map((glyph) => [glyph.dataset.digit, glyph])
+  );
+  let currentValue;
+
+  function draw(value) {
+    if (value === currentValue) return;
+    currentValue = value;
+    const digits = [...String(value)].map((digit) => {
+      const glyph = glyphs.get(digit);
+      if (glyph) {
+        const copy = glyph.cloneNode();
+        copy.removeAttribute("data-node-id");
+        return copy;
+      }
+      const text = document.createElement("span");
+      text.textContent = digit;
+      return text;
+    });
+    counting.replaceChildren(...digits);
+  }
+
+  draw(0);
   number.append(counting);
 
   const duration = 850;
@@ -23,8 +46,7 @@ function animateProjectCount(number, reducedMotion) {
     }
 
     const eased = 1 - (1 - progress) ** 3;
-    const value = String(Math.round(total * eased));
-    if (counting.textContent !== value) counting.textContent = value;
+    draw(Math.floor(total * eased));
     requestAnimationFrame(tick);
   }
 

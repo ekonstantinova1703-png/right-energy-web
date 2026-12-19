@@ -668,15 +668,29 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 .completed-projects__stat { flex-direction: column; align-items: flex-start; }
 .completed-projects__number {
+  --metric-unit: .64px;
+  --metric-width: 123;
   position: relative;
-  display: flex;
-  font-size: 64px;
+  width: calc(var(--metric-width) * var(--metric-unit));
+  height: calc(73 * var(--metric-unit));
+  font-size: calc(100 * var(--metric-unit));
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -.06em;
   white-space: nowrap;
 }
-.completed-projects__number > span { text-box: trim-both cap alphabetic; }
+.completed-projects__number--devices { --metric-width: 170; }
+.completed-projects__digits { position: absolute; inset: 0; }
+.completed-projects__number img {
+  display: block;
+  width: calc(var(--digit-width) * var(--metric-unit));
+  height: auto;
+}
+.completed-projects__digits img {
+  position: absolute;
+  top: calc(var(--digit-y, 0) * var(--metric-unit));
+  left: calc(var(--digit-x) * var(--metric-unit));
+}
 .completed-projects__rule--metrics { margin-top: 24px; }
 .completed-projects__details { margin-top: 16px; }
 .completed-projects__details p {
@@ -721,10 +735,18 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .completed-projects__rule[data-project-motion="visible"] img {
     animation: projects-divider-in 2s ease backwards;
   }
-  .completed-projects__number[data-project-motion] > span:first-child { visibility: hidden; }
+  .completed-projects__number[data-project-motion] .completed-projects__digits { visibility: hidden; }
 }
 
-.completed-projects__counting { position: absolute; inset: 0; }
+.completed-projects__counting {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(5 * var(--metric-unit));
+  padding-inline-start: calc(6 * var(--metric-unit));
+}
+.completed-projects__counting span { text-box: trim-both cap alphabetic; }
 
 @keyframes projects-divider-in {
   from { clip-path: inset(0 100% 0 0); }
@@ -770,12 +792,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     gap: calc(10 * var(--projects-unit));
   }
   .completed-projects__number {
+    --metric-unit: var(--projects-unit);
     flex: 0 0 auto;
-    min-inline-size: calc(123 * var(--projects-unit));
-    font-size: calc(100 * var(--projects-unit));
-  }
-  .completed-projects__stat + .completed-projects__stat .completed-projects__number {
-    min-inline-size: calc(170 * var(--projects-unit));
   }
   .completed-projects__rule--metrics {
     width: calc(846 * var(--projects-unit));
