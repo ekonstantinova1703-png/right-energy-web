@@ -10,6 +10,8 @@ const mobileViewport = window.matchMedia("(max-width: 900px)");
 const dialog = document.querySelector(".preview-dialog");
 const dialogTitle = dialog.querySelector("#preview-title");
 let catalogHovered = false;
+let menuOpenedByHover = false;
+let menuCloseTimer;
 let compactMenu;
 let headerFrame;
 
@@ -22,6 +24,8 @@ function setMenuOpen(open) {
   menuToggle.setAttribute("aria-expanded", String(open));
   navigation.inert = compactMenu && !open;
   if (!open) {
+    clearTimeout(menuCloseTimer);
+    menuOpenedByHover = false;
     catalogHovered = false;
     setCatalogOpen(false);
   }
@@ -53,8 +57,31 @@ function scheduleHeader() {
   headerFrame ??= requestAnimationFrame(updateHeader);
 }
 
+menuToggle.addEventListener("pointerenter", (event) => {
+  if (event.pointerType !== "mouse" || !compactMenu) return;
+  clearTimeout(menuCloseTimer);
+  if (menuToggle.getAttribute("aria-expanded") === "false") {
+    menuOpenedByHover = true;
+    setMenuOpen(true);
+  }
+});
+navigation.addEventListener("pointerenter", (event) => {
+  if (event.pointerType === "mouse") clearTimeout(menuCloseTimer);
+});
+for (const area of [menuToggle, navigation]) {
+  area.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse" || !menuOpenedByHover) return;
+    clearTimeout(menuCloseTimer);
+    menuCloseTimer = setTimeout(() => {
+      if (!menuToggle.matches(":hover") && !navigation.matches(":hover") &&
+          !navigation.querySelector(":focus-visible")) setMenuOpen(false);
+    }, 180);
+  });
+}
 menuToggle.addEventListener("click", (event) => {
-  const open = menuToggle.getAttribute("aria-expanded") !== "true";
+  const open = menuOpenedByHover || menuToggle.getAttribute("aria-expanded") !== "true";
+  clearTimeout(menuCloseTimer);
+  menuOpenedByHover = false;
   setMenuOpen(open);
   if (open && event.detail === 0) homeLink.focus({ preventScroll: true });
 });
