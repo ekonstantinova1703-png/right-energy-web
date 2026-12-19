@@ -559,7 +559,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 .image-feature {
   container-type: inline-size;
-  view-timeline-name: --image-feature-entry;
   max-inline-size: 1920px;
   margin-inline: auto;
 }
@@ -610,19 +609,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (animation-range: entry) {
-    .image-feature__labels {
-      animation: image-feature-label-entry linear both;
-      animation-timeline: --image-feature-entry;
-      animation-range: entry;
-    }
+  .image-feature__labels {
+    transform: translateY(var(--feature-label-offset, 0px));
   }
-}
 
-@keyframes image-feature-label-entry {
-  /* Bring the row into view before it starts moving down. */
-  0%, 30%, 100% { transform: translateY(0); }
-  50% { transform: translateY(26svh); }
+  .image-feature__labels[data-image-filled] {
+    transition: transform 450ms cubic-bezier(.22, 1, .36, 1);
+  }
 }
 
 .completed-projects {
