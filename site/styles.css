@@ -60,7 +60,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   z-index: 2;
   inset: var(--header-top) var(--header-inset) auto auto;
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 8px;
 }
 
@@ -119,7 +119,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   justify-items: center;
   gap: 5px;
   width: 44px;
-  height: 44px;
   padding: 0;
   background: #1b1b1b;
   color: #fff;
