@@ -1137,7 +1137,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 
 @media (prefers-reduced-motion: no-preference) {
   .project-list__divider[data-project-motion="waiting"] { clip-path: inset(0 100% 0 0); }
-  .project-list__divider[data-project-motion="visible"] { animation: projects-divider-in 2s ease backwards; }
+  .project-list__divider[data-project-motion="visible"] { animation: projects-divider-in 350ms ease backwards; }
 }
 .project-list td {
   padding: 13px 10px 15px 0;
