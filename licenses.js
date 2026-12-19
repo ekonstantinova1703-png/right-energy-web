@@ -9,8 +9,42 @@ if (licenses) {
   const documentSample = licenseDialog.querySelector(".license-dialog__document img");
   const unavailable = licenseDialog.querySelector("[data-license-unavailable]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const { gsap } = window;
   const originals = [...cards.children];
   const count = originals.length;
+
+  function prepareCard(card) {
+    const surface = card.firstElementChild;
+    const fill = document.createElement("span");
+    fill.className = "licenses__card-fill";
+    fill.setAttribute("aria-hidden", "true");
+    surface.prepend(fill);
+
+    const title = card.querySelector("h3");
+    const titleText = title.textContent.trim();
+    title.dataset.licenseTitle = titleText;
+    title.setAttribute("aria-label", titleText);
+
+    const labels = card.querySelectorAll(
+      ".licenses__card-info h3, .licenses__card-info p, .licenses__card-surface > p"
+    );
+    for (const label of labels) {
+      const text = label.textContent;
+      const roll = document.createElement("span");
+      const resting = document.createElement("span");
+      const hover = document.createElement("span");
+      roll.className = "licenses__label-roll";
+      resting.className = "licenses__label-roll-rest";
+      hover.className = "licenses__label-roll-hover";
+      hover.setAttribute("aria-hidden", "true");
+      resting.textContent = text;
+      hover.textContent = text;
+      roll.append(resting, hover);
+      label.replaceChildren(roll);
+    }
+  }
+
+  for (const card of originals) prepareCard(card);
 
   // Identical end copies let the track wrap without changing what is on screen.
   function copyCards() {
@@ -28,11 +62,71 @@ if (licenses) {
   cards.append(copyCards());
   const items = [...cards.children];
   const surfaces = items.map(card => card.firstElementChild);
+  if (gsap) {
+    for (const surface of surfaces) {
+      gsap.set(surface.querySelector(".licenses__card-fill"), { yPercent: 110 });
+      gsap.set(surface.querySelectorAll(".licenses__label-roll-hover"), { yPercent: 0 });
+    }
+  }
+  function setCardHover(surface, active) {
+    const fill = surface.querySelector(".licenses__card-fill");
+    const restingLabels = surface.querySelectorAll(".licenses__label-roll-rest");
+    const hoverLabels = surface.querySelectorAll(".licenses__label-roll-hover");
+    if (!gsap || reducedMotion.matches) {
+      fill.style.transform = `translateY(${active ? 0 : 110}%)`;
+      for (const label of restingLabels) label.style.transform = `translateY(${active ? -110 : 0}%)`;
+      for (const label of hoverLabels) label.style.transform = `translateY(${active ? -100 : 0}%)`;
+      return;
+    }
+
+    gsap.killTweensOf([fill, ...restingLabels, ...hoverLabels]);
+    if (active) {
+      gsap.to(fill, { yPercent: 0, duration: 0.4, delay: 0.05, ease: "power2.inOut" });
+      gsap.to(restingLabels, { yPercent: -110, duration: 0.7, ease: "back.out(2)" });
+      gsap.to(hoverLabels, { yPercent: -100, duration: 0.7, ease: "back.out(2)" });
+    } else {
+      gsap.to(fill, { yPercent: 110, duration: 0.5, ease: "power1.out" });
+      gsap.to(restingLabels, { yPercent: 0, duration: 0.8, ease: "back.out(2)" });
+      gsap.to(hoverLabels, { yPercent: 0, duration: 0.8, ease: "back.out(2)" });
+    }
+  }
+
+  for (const surface of surfaces) {
+    let pointerInside = false;
+    let keyboardFocus = false;
+    let isActive = false;
+    const updateHover = () => {
+      const active = pointerInside || keyboardFocus;
+      if (active === isActive) return;
+      isActive = active;
+      setCardHover(surface, active);
+    };
+    surface.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+      pointerInside = true;
+      updateHover();
+    });
+    surface.addEventListener("pointerleave", event => {
+      if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+      pointerInside = false;
+      updateHover();
+    });
+    surface.addEventListener("focusin", () => {
+      keyboardFocus = surface.querySelector(".licenses__card-trigger:focus-visible") !== null;
+      updateHover();
+    });
+    surface.addEventListener("focusout", event => {
+      if (surface.contains(event.relatedTarget)) return;
+      keyboardFocus = false;
+      updateHover();
+    });
+  }
+
   for (const card of originals) {
     const trigger = document.createElement("button");
     trigger.type = "button";
     trigger.className = "licenses__card-trigger";
-    trigger.setAttribute("aria-label", `Открыть: ${card.querySelector("h3").textContent}`);
+    trigger.setAttribute("aria-label", `Открыть: ${card.querySelector("h3").dataset.licenseTitle}`);
     trigger.setAttribute("aria-haspopup", "dialog");
     trigger.setAttribute("aria-controls", licenseDialog.id);
     card.firstElementChild.append(trigger);
@@ -198,6 +292,62 @@ if (licenses) {
     moveTo(desired, direction);
   }
 
+  function setDialogTitle(text) {
+    dialogTitle.replaceChildren();
+    dialogTitle.setAttribute("aria-label", text);
+    const words = text.trim().split(/\s+/);
+    words.forEach((word, index) => {
+      const mask = document.createElement("span");
+      const label = document.createElement("span");
+      mask.className = "license-dialog__word-mask";
+      label.className = "license-dialog__word";
+      label.textContent = word;
+      mask.append(label);
+      dialogTitle.append(mask);
+      if (index < words.length - 1) dialogTitle.append(document.createTextNode(" "));
+    });
+  }
+
+  function animateDialogOpen(content) {
+    if (!gsap) return;
+    const words = dialogTitle.querySelectorAll(".license-dialog__word");
+    if (reducedMotion.matches) {
+      gsap.set(licenseDialog, { clearProps: "opacity,transform" });
+      gsap.set([words, content], { clearProps: "opacity,transform" });
+      return;
+    }
+    gsap.fromTo(licenseDialog,
+      { opacity: 0, y: -130 },
+      { opacity: 1, y: 0, duration: 1, ease: "power4.out", overwrite: true }
+    );
+    gsap.fromTo(words,
+      { yPercent: 100 },
+      { yPercent: 0, duration: 0.8, stagger: 0.08, ease: "power3.out" }
+    );
+    gsap.fromTo(content,
+      { opacity: 0 },
+      { opacity: 1, duration: 1.7, ease: "power1.out" }
+    );
+  }
+
+  let dialogClosing = false;
+  function closeDialog() {
+    if (!licenseDialog.open || dialogClosing) return;
+    if (!gsap || reducedMotion.matches) {
+      licenseDialog.close();
+      return;
+    }
+    dialogClosing = true;
+    licenseDialog.dataset.closing = "";
+    gsap.to(licenseDialog, {
+      opacity: 0,
+      duration: 0.3,
+      ease: "power2.out",
+      overwrite: true,
+      onComplete: () => licenseDialog.close()
+    });
+  }
+
   measure();
   cards.scrollLeft = loopStart;
   previous.disabled = false;
@@ -207,18 +357,30 @@ if (licenses) {
   next.addEventListener("click", () => moveCard(1));
   cards.addEventListener("click", (event) => {
     const card = event.target.closest(".licenses__card");
-    if (!card || (dragged && event.detail > 0) || licenseDialog.open) return;
-    dialogTitle.textContent = card.querySelector("h3").textContent;
+    if (!card || (dragged && event.detail > 0) || licenseDialog.open || dialogClosing) return;
+    const title = card.querySelector("h3").dataset.licenseTitle;
+    setDialogTitle(title);
     const hasSample = card.hasAttribute("data-license-sample");
     documentSample.hidden = !hasSample;
     unavailable.hidden = hasSample;
     licenseDialog.showModal();
+    animateDialogOpen(hasSample ? documentSample : unavailable);
   });
   licenseDialog.addEventListener("click", (event) => {
     if (event.target !== licenseDialog) return;
     const bounds = licenseDialog.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom) licenseDialog.close();
+        event.clientY < bounds.top || event.clientY > bounds.bottom) closeDialog();
+  });
+  licenseDialog.querySelector(".license-dialog__close").addEventListener("click", closeDialog);
+  licenseDialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    closeDialog();
+  });
+  licenseDialog.addEventListener("close", () => {
+    dialogClosing = false;
+    delete licenseDialog.dataset.closing;
+    if (gsap) gsap.set(licenseDialog, { clearProps: "opacity,transform" });
   });
   cards.addEventListener("scroll", recenterNativeScroll, { passive: true });
   cards.addEventListener("pointerdown", startDrag);

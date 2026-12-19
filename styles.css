@@ -1428,40 +1428,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   line-height: 1.2;
   letter-spacing: -.04em;
   overflow-wrap: anywhere;
-  color: var(--license-card-ink, #000);
+  color: #000;
   background: transparent;
 }
-.licenses__card-surface:has(.licenses__card-trigger:focus-visible) {
-  --license-card-ink: #fff;
-}
-@media (hover: hover) {
-  .licenses__card-surface:hover {
-    --license-card-ink: #fff;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .licenses__card-surface { transition: color 520ms cubic-bezier(.22, 1, .36, 1); }
-}
-.licenses__card-surface::after {
-  content: "";
+.licenses__card-fill {
   position: absolute;
   z-index: 0;
   inset: 0;
   border-radius: inherit;
   background: #000;
   pointer-events: none;
-  transform: scaleX(0);
-  transform-origin: right center;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .licenses__card-surface::after { transition: transform 520ms cubic-bezier(.22, 1, .36, 1); }
-}
-@media (hover: hover) {
-  .licenses__card-surface:hover::after { transform: scaleX(1); transform-origin: left center; }
-}
-.licenses__card-surface:has(.licenses__card-trigger:focus-visible)::after {
-  transform: scaleX(1);
-  transform-origin: left center;
+  transform: translateY(110%);
 }
 .licenses__card-surface::before {
   content: "";
@@ -1472,10 +1449,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   border-radius: inherit;
   pointer-events: none;
 }
-.licenses__card-info { display: flex; flex-direction: column; gap: 16px; }
+.licenses__card-info { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; }
 .licenses__card h3 { margin: 0; font: inherit; font-weight: 500; }
 .licenses__card h3, .licenses__card p { text-box: trim-both cap alphabetic; }
-.licenses__card-surface > :not(.licenses__card-trigger) { position: relative; z-index: 1; }
+.licenses__card-surface > p { position: relative; z-index: 1; }
+.licenses__label-roll { position: relative; display: block; overflow: hidden; }
+.licenses__label-roll > span { display: block; }
+.licenses__label-roll-hover {
+  position: absolute;
+  inset: 100% 0 auto;
+  color: #fff;
+}
 .licenses__card-trigger {
   position: absolute;
   z-index: 2;
@@ -1499,24 +1483,17 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   background: #fff;
   overscroll-behavior: contain;
   font-optical-sizing: none;
-  opacity: 0;
-  transform: translateY(12px) scale(.97);
-  transition: opacity 320ms ease,
-    transform 420ms cubic-bezier(.22, 1, .36, 1),
-    display 420ms allow-discrete,
-    overlay 420ms allow-discrete;
-}
-.license-dialog[open] { opacity: 1; transform: translateY(0) scale(1); }
-@starting-style {
-  .license-dialog[open] { opacity: 0; transform: translateY(12px) scale(.97); }
+  --license-dialog-backdrop-opacity: .6;
 }
 .license-dialog::backdrop {
-  background: rgb(139 139 139 / 60%);
+  background: rgb(139 139 139 / var(--license-dialog-backdrop-opacity));
   backdrop-filter: blur(3.5px);
-  opacity: 0;
-  transition: opacity 320ms ease;
+  opacity: 1;
 }
-.license-dialog[open]::backdrop { opacity: 1; }
+.license-dialog[open]::backdrop { animation: license-dialog-backdrop-in 500ms ease both; }
+.license-dialog[data-closing]::backdrop { animation: license-dialog-backdrop-out 300ms ease both; }
+@keyframes license-dialog-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes license-dialog-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
 .license-dialog__header {
   display: flex;
   align-items: flex-start;
@@ -1535,6 +1512,8 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   text-wrap: balance;
   text-box: trim-both cap alphabetic;
 }
+.license-dialog__word-mask { display: inline-block; overflow: hidden; margin-block: -.08em; padding-block: .08em; vertical-align: top; }
+.license-dialog__word { display: inline-block; white-space: nowrap; }
 .license-dialog__header h2:focus { outline: none; }
 .license-dialog__close {
   display: grid;
@@ -1556,10 +1535,7 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   .license-dialog__close:focus-visible img { transition: transform 220ms ease; }
   .license-dialog__close:focus-visible img { transform: rotate(90deg); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .license-dialog { transition: none; transform: none; }
-  .license-dialog::backdrop { transition: none; }
-}
+@media (prefers-reduced-motion: reduce) { .license-dialog[open]::backdrop { animation: none; } }
 .license-dialog__document {
   display: grid;
   justify-items: center;
