@@ -1,9 +1,9 @@
 const imageDividerPanel = document.querySelector(".image-divider__panel");
+const imageDividerLogos = imageDividerPanel?.querySelector(".image-divider__logos");
 
-if (imageDividerPanel) {
+if (imageDividerPanel && imageDividerLogos) {
   const reducedImageDividerMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let frame;
-  let previousProgress;
 
   function updateImageDivider() {
     frame = undefined;
@@ -11,9 +11,11 @@ if (imageDividerPanel) {
 
     const bounds = imageDividerPanel.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, (innerHeight - bounds.top) / (innerHeight + bounds.height)));
-    if (progress === previousProgress) return;
-
-    previousProgress = progress;
+    const logoExitStart = 24;
+    const logoTop = bounds.top + imageDividerLogos.offsetTop;
+    const logoExit = Math.min(1, Math.max(0,
+      (logoExitStart - logoTop) / (logoExitStart + imageDividerLogos.offsetHeight)
+    ));
     const entrance = 1 - (1 - Math.min(1, progress / 0.5)) ** 2;
     const exitOpacity = Math.min(1, (1 - progress) / 0.3);
     const titleEntrance = Math.min(1, Math.max(0, (progress - 0.2) / 0.3));
@@ -26,6 +28,7 @@ if (imageDividerPanel) {
     imageDividerPanel.style.setProperty("--image-divider-title-opacity", titleVisible * exitOpacity ** 2);
     imageDividerPanel.style.setProperty("--image-divider-title-scale", 1 - titleScroll * 0.2);
     imageDividerPanel.style.setProperty("--image-divider-title-offset", `${25 * (1 - titleVisible)}px`);
+    imageDividerPanel.style.setProperty("--image-divider-logo-exit", logoExit);
     imageDividerPanel.dataset.imageMotion = "";
   }
 
