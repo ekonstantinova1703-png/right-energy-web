@@ -765,6 +765,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .completed-projects__rule[data-project-motion="visible"] img {
     animation: projects-divider-in 2s ease backwards;
   }
+  .completed-projects .completed-projects__rule[data-project-motion="visible"] img {
+    animation-duration: 1s;
+  }
   .completed-projects__number[data-project-motion] .completed-projects__digits { visibility: hidden; }
 }
 
