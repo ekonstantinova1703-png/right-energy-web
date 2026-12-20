@@ -205,8 +205,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     inset: 100% auto auto -8px;
     width: max-content;
     padding: 4px 8px 8px;
-    border-radius: 6px;
-    background: #1b1b1b;
   }
   .navigation__catalog-links a { min-height: max(18px, calc(20 * var(--header-unit))); }
   .navigation a, .navigation__catalog-toggle {
@@ -2030,6 +2028,8 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   padding: 0 0 0 16px;
   background: transparent;
 }
+
+.site-header[data-at-footer] .navigation__action { visibility: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
   .site-header[data-compact] .navigation {
