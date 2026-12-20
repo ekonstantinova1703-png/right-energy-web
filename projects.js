@@ -95,6 +95,10 @@ const categoryRows = document.querySelectorAll(".catalog-categories__row");
 
 if (categoryRows.length) {
   let catalogFrame;
+  const easeCatalogMedia = (progress) => {
+    const bounded = Math.max(0, Math.min(1, progress));
+    return bounded * bounded * (3 - 2 * bounded);
+  };
 
   function updateCatalogMedia() {
     catalogFrame = undefined;
@@ -107,11 +111,11 @@ if (categoryRows.length) {
       }
 
       const { top, height } = row.getBoundingClientRect();
-      const distance = Math.min(height, window.innerHeight * 0.55);
-      const progress = (window.innerHeight * 0.55 - top) / distance;
-      const boundedProgress = Math.max(0, Math.min(1, progress));
-      row.style.setProperty("--category-media-progress", boundedProgress);
-      row.style.setProperty("--category-photo-progress", Math.max(0, Math.min(1, (boundedProgress - 0.1) / 0.45)));
+      const start = window.innerHeight * 0.75;
+      const distance = Math.min(height, window.innerHeight * 0.9);
+      const progress = (start - top) / distance;
+      row.style.setProperty("--category-media-progress", easeCatalogMedia(progress / 0.85));
+      row.style.setProperty("--category-photo-progress", easeCatalogMedia((progress - 0.16) / 0.84));
     }
   }
 
