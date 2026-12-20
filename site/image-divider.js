@@ -11,10 +11,9 @@ if (imageDividerPanel && imageDividerLogos) {
 
     const bounds = imageDividerPanel.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, (innerHeight - bounds.top) / (innerHeight + bounds.height)));
-    const logoExitStart = 24;
-    const logoTop = bounds.top + imageDividerLogos.offsetTop;
+    const logoExitDistance = Math.max(100, imageDividerLogos.offsetHeight * 1.5);
     const logoExit = Math.min(1, Math.max(0,
-      (logoExitStart - logoTop) / (logoExitStart + imageDividerLogos.offsetHeight)
+      (logoExitDistance - bounds.bottom) / logoExitDistance
     ));
     const entrance = 1 - (1 - Math.min(1, progress / 0.5)) ** 2;
     const exitOpacity = Math.min(1, (1 - progress) / 0.3);
@@ -24,7 +23,7 @@ if (imageDividerPanel && imageDividerLogos) {
     imageDividerPanel.style.setProperty("--image-divider-scale", 0.8 + 0.2 * entrance);
     imageDividerPanel.style.setProperty("--image-divider-inset", `${20 * (1 - entrance)}%`);
     imageDividerPanel.style.setProperty("--image-divider-entrance-opacity", entrance);
-    imageDividerPanel.style.setProperty("--image-divider-background-opacity", exitOpacity);
+    imageDividerPanel.style.setProperty("--image-divider-background-opacity", 1);
     imageDividerPanel.style.setProperty("--image-divider-title-opacity", titleVisible * exitOpacity ** 2);
     imageDividerPanel.style.setProperty("--image-divider-title-scale", 1 - titleScroll * 0.2);
     imageDividerPanel.style.setProperty("--image-divider-title-offset", `${25 * (1 - titleVisible)}px`);
