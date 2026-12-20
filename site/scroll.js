@@ -1,7 +1,7 @@
 {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const scroller = document.scrollingElement;
-  const dampingTime = 75;
+  const dampingPerSecond = 6;
   let frame;
   let target = 0;
   let position = 0;
@@ -27,8 +27,8 @@
     target = Math.min(target, maxScroll());
     const elapsed = lastTime === undefined ? 1000 / 60 : time - lastTime;
     lastTime = time;
-    position += (target - position) * (1 - Math.exp(-elapsed / dampingTime));
-    const settled = Math.abs(target - position) < 1;
+    position += (target - position) * (1 - Math.exp(-dampingPerSecond * elapsed / 1000));
+    const settled = Math.abs(target - position) < 0.5;
     window.scrollTo({ top: settled ? target : position, behavior: "instant" });
     lastScroll = scroller.scrollTop;
 
@@ -65,7 +65,7 @@
       lastScroll = currentScroll;
     }
 
-    const unit = deltaMode === 1 ? 16 : deltaMode === 2 ? scroller.clientHeight : 1;
+    const unit = deltaMode === 1 ? 100 / 6 : deltaMode === 2 ? scroller.clientHeight : 1;
     target = Math.max(0, Math.min(limit, target + event.deltaY * unit));
     if (frame === undefined && target === currentScroll) return;
 
