@@ -11,10 +11,12 @@ if (imageDividerPanel && imageDividerLogos) {
 
     const bounds = imageDividerPanel.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, (innerHeight - bounds.top) / (innerHeight + bounds.height)));
-    const logoExitDistance = Math.max(100, imageDividerLogos.offsetHeight * 1.5);
+    const logoExitStart = Math.max(110, imageDividerLogos.offsetHeight * 1.35);
+    const logoExitEnd = 18;
     const logoExit = Math.min(1, Math.max(0,
-      (logoExitDistance - bounds.bottom) / logoExitDistance
+      (logoExitStart - bounds.bottom) / (logoExitStart - logoExitEnd)
     ));
+    const logoDrop = bounds.height - imageDividerLogos.offsetTop + 1;
     const entrance = 1 - (1 - Math.min(1, progress / 0.5)) ** 2;
     const exitOpacity = Math.min(1, (1 - progress) / 0.3);
     const titleEntrance = Math.min(1, Math.max(0, (progress - 0.2) / 0.3));
@@ -28,6 +30,7 @@ if (imageDividerPanel && imageDividerLogos) {
     imageDividerPanel.style.setProperty("--image-divider-title-scale", 1 - titleScroll * 0.2);
     imageDividerPanel.style.setProperty("--image-divider-title-offset", `${25 * (1 - titleVisible)}px`);
     imageDividerPanel.style.setProperty("--image-divider-logo-exit", logoExit);
+    imageDividerPanel.style.setProperty("--image-divider-logo-drop", `${logoDrop * logoExit}px`);
     imageDividerPanel.dataset.imageMotion = "";
   }
 
