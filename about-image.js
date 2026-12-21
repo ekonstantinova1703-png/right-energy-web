@@ -10,12 +10,10 @@
 
       const image = background.getBoundingClientRect();
       const viewportHeight = document.documentElement.clientHeight;
-      const visibleBottom = Math.min(image.bottom, viewportHeight);
-      const naturalBottom = image.top + labels.offsetTop + labels.offsetHeight;
-      const offset = Math.max(0, visibleBottom - 20 - naturalBottom);
-      const atEnd = offset > 0 && image.bottom <= viewportHeight;
+      const endBottom = image.top + labels.offsetTop + labels.offsetHeight;
+      const offset = Math.min(0, viewportHeight - endBottom);
 
-      labels.toggleAttribute("data-image-labels-at-end", atEnd);
+      labels.toggleAttribute("data-image-labels-at-end", offset === 0);
       labels.style.setProperty("--feature-label-offset", `${offset}px`);
     }
 
@@ -25,6 +23,7 @@
 
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
+    new ResizeObserver(scheduleUpdate).observe(labels);
     scheduleUpdate();
   }
 }
