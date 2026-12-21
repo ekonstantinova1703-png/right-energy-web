@@ -569,9 +569,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   --feature-base-height: max(344px, 100svh + var(--feature-footer), calc(1030 * var(--feature-unit)));
   --feature-image-height: calc(var(--feature-base-height) - var(--feature-footer));
   --feature-label-start: max(12px, var(--feature-footer));
+  --feature-label-end: calc(var(--feature-image-height) + 20px);
   position: relative;
-  min-height: var(--feature-base-height);
-  padding: var(--feature-label-start) max(20px, calc(50 * var(--feature-unit))) 0;
+  padding: var(--feature-label-end) max(20px, calc(50 * var(--feature-unit))) 0;
   color: #000;
 }
 
@@ -591,7 +591,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   font: 400 max(12px, calc(14 * var(--feature-unit)))/1.15 "Exo 2", Arial, sans-serif;
   letter-spacing: -.01em;
   text-transform: uppercase;
-  opacity: .3;
 }
 
 .image-feature__labels span { text-box: trim-both cap alphabetic; }
@@ -608,14 +607,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .image-feature__address { justify-self: start; }
 }
 
-.image-feature__labels[data-image-labels-at-end] {
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .image-feature__labels {
-    transform: translateY(var(--feature-label-offset, 0px));
+    --feature-label-start-offset: calc(var(--feature-label-start) - var(--feature-label-end));
+    opacity: .3;
+    transform: translateY(max(var(--feature-label-start-offset), var(--feature-label-offset, var(--feature-label-start-offset))));
     transition: opacity 450ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .image-feature__labels[data-image-labels-at-end] {
+    opacity: 1;
   }
 }
 
