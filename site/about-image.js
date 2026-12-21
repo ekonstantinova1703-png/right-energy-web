@@ -10,12 +10,13 @@
 
       const image = background.getBoundingClientRect();
       const viewportHeight = document.documentElement.clientHeight;
-      const filled = image.top <= 0 && image.bottom >= viewportHeight - 1;
-      // Keep the text pinned at its initial position while the placeholder
-      // grows into the viewport. Once it covers the viewport, let it scroll.
-      const offset = filled ? 0 : Math.max(0, viewportHeight - 20 - (image.top + labels.offsetTop + labels.offsetHeight));
+      // The background is at least one viewport tall. Keep the handoff
+      // active after its top reaches the top of the viewport.
+      const released = image.top <= 0;
+      const naturalBottom = image.top + labels.offsetTop + labels.offsetHeight;
+      const offset = released ? 0 : Math.max(0, viewportHeight - 20 - naturalBottom);
 
-      labels.toggleAttribute("data-image-filled", filled);
+      labels.toggleAttribute("data-image-filled", released);
       labels.style.setProperty("--feature-label-offset", `${offset}px`);
     }
 
