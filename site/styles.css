@@ -2029,7 +2029,18 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   background: transparent;
 }
 
-.site-header[data-at-footer] .navigation__action { visibility: hidden; }
+.site-header .navigation__action {
+  transition: opacity 260ms ease, transform 260ms ease, visibility 0s linear 260ms;
+}
+.site-header[data-at-footer] .navigation__action {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .navigation__action { transition: none; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .site-header[data-compact] .navigation {
