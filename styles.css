@@ -608,13 +608,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   .image-feature__address { justify-self: start; }
 }
 
+.image-feature__labels[data-image-labels-at-end] {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .image-feature__labels {
     transform: translateY(var(--feature-label-offset, 0px));
-  }
-
-  .image-feature__labels[data-image-filled] {
-    transition: transform 450ms cubic-bezier(.22, 1, .36, 1);
+    transition: opacity 450ms cubic-bezier(.22, 1, .36, 1);
   }
 }
 

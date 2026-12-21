@@ -10,13 +10,12 @@
 
       const image = background.getBoundingClientRect();
       const viewportHeight = document.documentElement.clientHeight;
-      const filled = image.top <= 0 && image.bottom >= viewportHeight - 1;
-      const entering = image.top > 0 && image.top < viewportHeight;
       const visibleBottom = Math.min(image.bottom, viewportHeight);
       const naturalBottom = image.top + labels.offsetTop + labels.offsetHeight;
-      const offset = entering ? Math.max(0, visibleBottom - 30 - naturalBottom) : 0;
+      const offset = Math.max(0, visibleBottom - 20 - naturalBottom);
+      const atEnd = offset > 0 && image.bottom <= viewportHeight;
 
-      labels.toggleAttribute("data-image-filled", filled);
+      labels.toggleAttribute("data-image-labels-at-end", atEnd);
       labels.style.setProperty("--feature-label-offset", `${offset}px`);
     }
 
