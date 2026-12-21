@@ -62,10 +62,12 @@ function updateHeader() {
     "data-over-page",
     hero.getBoundingClientRect().bottom <= siteHeader.querySelector(".header-controls").getBoundingClientRect().bottom
   );
-  siteHeader.toggleAttribute(
-    "data-at-footer",
-    footer.getBoundingClientRect().top <= headerAction.getBoundingClientRect().bottom
+  const footerRect = footer.getBoundingClientRect();
+  const footerThreshold = Math.max(
+    headerAction.getBoundingClientRect().bottom,
+    window.innerHeight - footerRect.height
   );
+  siteHeader.toggleAttribute("data-at-footer", footerRect.top <= footerThreshold + 1);
 }
 
 function scheduleHeader() {
