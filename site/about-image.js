@@ -13,8 +13,9 @@
       // The background is at least one viewport tall. Keep the handoff
       // active after its top reaches the top of the viewport.
       const released = image.top <= 0;
-      const naturalBottom = image.top + labels.offsetTop + labels.offsetHeight;
-      const offset = released ? 0 : Math.max(0, viewportHeight - 20 - naturalBottom);
+      const startBottom = labels.offsetTop + labels.offsetHeight;
+      const travel = Math.max(0, viewportHeight - 20 - startBottom);
+      const offset = released ? travel : 0;
 
       labels.toggleAttribute("data-image-filled", released);
       labels.style.setProperty("--feature-label-offset", `${offset}px`);
