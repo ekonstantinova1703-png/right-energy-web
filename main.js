@@ -64,7 +64,7 @@ function updateHeader() {
   );
   siteHeader.toggleAttribute(
     "data-at-footer",
-    footer.getBoundingClientRect().top <= window.innerHeight
+    footer.getBoundingClientRect().top <= headerAction.getBoundingClientRect().bottom
   );
 }
 
