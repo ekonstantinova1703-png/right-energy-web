@@ -568,11 +568,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .image-feature__layout {
   --feature-unit: calc(100cqw / 1920);
   --feature-footer: calc(30 * var(--feature-unit));
-  --feature-base-height: max(344px, 100dvh + var(--feature-footer), calc(1030 * var(--feature-unit)));
+  --feature-base-height: calc(100dvh + var(--feature-footer));
   --feature-image-height: calc(var(--feature-base-height) - var(--feature-footer));
   --feature-label-start: max(12px, var(--feature-footer));
   position: relative;
   min-height: var(--feature-base-height);
+  overflow: clip;
   padding: var(--feature-label-start) max(20px, calc(50 * var(--feature-unit))) 0;
   color: #000;
 }

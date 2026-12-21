@@ -10,12 +10,13 @@
 
       const image = background.getBoundingClientRect();
       const viewportHeight = document.documentElement.clientHeight;
-      // The background is at least one viewport tall. Keep the handoff
-      // active after its top reaches the top of the viewport.
+      // The background is exactly one viewport tall, so its top reaching
+      // the viewport top is the point at which the whole image fits.
       const released = image.top <= 0;
       const startBottom = labels.offsetTop + labels.offsetHeight;
       const travel = Math.max(0, viewportHeight - 20 - startBottom);
-      const offset = released ? travel : 0;
+      // Cancel the block's scroll movement until the image fills the window.
+      const offset = released ? travel : -image.top;
 
       labels.toggleAttribute("data-image-filled", released);
       labels.style.setProperty("--feature-label-offset", `${offset}px`);
