@@ -111,6 +111,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   color: #000;
   white-space: nowrap;
 }
+.navigation__action[inert] { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .navigation__action { opacity: var(--header-action-opacity, 1); }
+}
 .site-header[data-over-page] .navigation__action { border-color: #1b1b1b; }
 .navigation__action:is(:hover, :focus-visible) { background: #252525; color: #fff; }
 .menu-toggle {

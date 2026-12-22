@@ -2,6 +2,7 @@ const siteHeader = document.querySelector(".site-header");
 const hero = document.querySelector("[data-cover]");
 const menuToggle = document.querySelector(".menu-toggle");
 const headerAction = document.querySelector(".navigation__action");
+const siteFooter = document.querySelector(".site-footer");
 const navigation = document.querySelector(".navigation");
 const homeLink = navigation.querySelector(".navigation__home");
 const catalog = navigation.querySelector(".navigation__catalog");
@@ -55,6 +56,17 @@ function updateHeader() {
       headerAction.focus({ preventScroll: true });
     }
     setMenuOpen(false);
+  }
+
+  if (siteFooter) {
+    const fadeDistance = 120;
+    const footerVisibleHeight = document.documentElement.clientHeight - siteFooter.getBoundingClientRect().top;
+    const opacity = 1 - Math.min(1, Math.max(0, footerVisibleHeight / fadeDistance));
+    headerAction.style.setProperty("--header-action-opacity", opacity);
+    if (opacity === 0 && document.activeElement === headerAction) {
+      siteFooter.querySelector(".site-footer__action")?.focus({ preventScroll: true });
+    }
+    headerAction.inert = opacity === 0;
   }
 
   siteHeader.toggleAttribute(
