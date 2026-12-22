@@ -17,11 +17,10 @@
       const progress = scrollDistance > 0
         ? Math.min(1, Math.max(0, -sectionBounds.top / scrollDistance))
         : 0;
-      const startBottom = labels.offsetTop + labels.offsetHeight;
-      const travel = Math.max(0, image.height - 20 - startBottom);
-      const offset = image.top > 0 ? -image.top : travel * progress;
+      const startBottom = labels.getBoundingClientRect().height + parseFloat(getComputedStyle(layout).paddingTop);
+      const travel = Math.max(0, image.height - 30 - startBottom);
 
-      labels.style.setProperty("--feature-label-offset", `${offset}px`);
+      labels.style.setProperty("--feature-label-offset", `${travel * progress}px`);
       labels.style.setProperty("--feature-label-opacity", 0.3 + 0.7 * progress);
     }
 
