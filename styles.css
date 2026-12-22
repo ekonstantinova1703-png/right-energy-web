@@ -612,26 +612,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .image-feature {
-    --feature-scroll-distance: 50dvh;
-  }
-
-  .image-feature::after {
-    content: "";
-    display: block;
-    height: var(--feature-scroll-distance);
-  }
-
   .image-feature__layout {
-    --feature-label-travel: calc(var(--feature-image-height) + 30px - var(--feature-label-start));
-    position: sticky;
-    top: 0;
-    padding-bottom: var(--feature-label-travel);
+    --feature-label-start: 30px;
+    padding-bottom: var(--feature-image-height);
   }
 
   .image-feature__labels {
-    transform: translateY(calc(var(--feature-label-travel) * var(--feature-label-progress, 0)));
-    opacity: var(--feature-label-opacity, .3);
+    transform: translateY(var(--feature-label-offset, 0px));
+    opacity: 1;
   }
 }
 
