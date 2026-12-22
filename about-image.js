@@ -1,6 +1,8 @@
 {
-  const background = document.querySelector(".image-feature__background");
-  const labels = document.querySelector("[data-scroll-labels]");
+  const section = document.querySelector(".image-feature");
+  const layout = section?.querySelector("[data-about-image]");
+  const background = layout?.querySelector(".image-feature__background");
+  const labels = layout?.querySelector("[data-scroll-labels]");
 
   if (background && labels) {
     let frame;
@@ -8,18 +10,19 @@
     function updateLabels() {
       frame = undefined;
 
+      const sectionBounds = section.getBoundingClientRect();
+      const layoutBounds = layout.getBoundingClientRect();
       const image = background.getBoundingClientRect();
-      const viewportHeight = document.documentElement.clientHeight;
-      // The background is exactly one viewport tall, so its top reaching
-      // the viewport top is the point at which the whole image fits.
-      const released = image.top <= 0;
+      const scrollDistance = sectionBounds.height - layoutBounds.height;
+      const progress = scrollDistance > 0
+        ? Math.min(1, Math.max(0, -sectionBounds.top / scrollDistance))
+        : 0;
       const startBottom = labels.offsetTop + labels.offsetHeight;
-      const travel = Math.max(0, viewportHeight - 20 - startBottom);
-      // Cancel the block's scroll movement until the image fills the window.
-      const offset = released ? travel : -image.top;
+      const travel = Math.max(0, image.height - 20 - startBottom);
+      const offset = image.top > 0 ? -image.top : travel * progress;
 
-      labels.toggleAttribute("data-image-filled", released);
       labels.style.setProperty("--feature-label-offset", `${offset}px`);
+      labels.style.setProperty("--feature-label-opacity", 0.3 + 0.7 * progress);
     }
 
     function scheduleUpdate() {

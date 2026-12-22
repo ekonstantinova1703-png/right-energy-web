@@ -205,6 +205,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
     inset: 100% auto auto -8px;
     width: max-content;
     padding: 4px 8px 8px;
+    border-radius: 6px;
+    background: #1b1b1b;
   }
   .navigation__catalog-links a { min-height: max(18px, calc(20 * var(--header-unit))); }
   .navigation a, .navigation__catalog-toggle {
@@ -566,12 +568,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 .image-feature__layout {
   --feature-unit: calc(100cqw / 1920);
   --feature-footer: calc(30 * var(--feature-unit));
-  --feature-base-height: max(344px, 100svh + var(--feature-footer), calc(1030 * var(--feature-unit)));
+  --feature-base-height: calc(100dvh + var(--feature-footer));
   --feature-image-height: calc(var(--feature-base-height) - var(--feature-footer));
   --feature-label-start: max(12px, var(--feature-footer));
-  --feature-label-end: calc(var(--feature-image-height) + 20px);
   position: relative;
-  padding: var(--feature-label-end) max(20px, calc(50 * var(--feature-unit))) 0;
+  min-height: var(--feature-base-height);
+  overflow: clip;
+  padding: var(--feature-label-start) max(20px, calc(50 * var(--feature-unit))) 0;
   color: #000;
 }
 
@@ -591,6 +594,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
   font: 400 max(12px, calc(14 * var(--feature-unit)))/1.15 "Exo 2", Arial, sans-serif;
   letter-spacing: -.01em;
   text-transform: uppercase;
+  opacity: .3;
 }
 
 .image-feature__labels span { text-box: trim-both cap alphabetic; }
@@ -608,15 +612,24 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4176ff; outline-offs
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .image-feature__labels {
-    --feature-label-start-offset: calc(var(--feature-label-start) - var(--feature-label-end));
-    opacity: .3;
-    transform: translateY(max(var(--feature-label-start-offset), var(--feature-label-offset, var(--feature-label-start-offset))));
-    transition: opacity 450ms cubic-bezier(.22, 1, .36, 1);
+  .image-feature {
+    --feature-scroll-distance: 50dvh;
   }
 
-  .image-feature__labels[data-image-labels-at-end] {
-    opacity: 1;
+  .image-feature::after {
+    content: "";
+    display: block;
+    height: var(--feature-scroll-distance);
+  }
+
+  .image-feature__layout {
+    position: sticky;
+    top: 0;
+  }
+
+  .image-feature__labels {
+    transform: translateY(var(--feature-label-offset, 0px));
+    opacity: var(--feature-label-opacity, .3);
   }
 }
 
@@ -2029,19 +2042,6 @@ html:has(.license-dialog[open]) { overflow: hidden; }
   width: auto;
   padding: 0 0 0 16px;
   background: transparent;
-}
-
-.site-header .navigation__action {
-  transition: opacity 260ms ease, transform 260ms ease, visibility 0s linear 260ms;
-}
-.site-header[data-at-footer] .navigation__action {
-  opacity: 0;
-  transform: translateY(8px);
-  pointer-events: none;
-  visibility: hidden;
-}
-@media (prefers-reduced-motion: reduce) {
-  .site-header .navigation__action { transition: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

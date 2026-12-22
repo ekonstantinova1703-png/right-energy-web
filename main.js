@@ -2,7 +2,6 @@ const siteHeader = document.querySelector(".site-header");
 const hero = document.querySelector("[data-cover]");
 const menuToggle = document.querySelector(".menu-toggle");
 const headerAction = document.querySelector(".navigation__action");
-const footer = document.querySelector(".site-footer");
 const navigation = document.querySelector(".navigation");
 const homeLink = navigation.querySelector(".navigation__home");
 const catalog = navigation.querySelector(".navigation__catalog");
@@ -62,12 +61,6 @@ function updateHeader() {
     "data-over-page",
     hero.getBoundingClientRect().bottom <= siteHeader.querySelector(".header-controls").getBoundingClientRect().bottom
   );
-  const footerRect = footer.getBoundingClientRect();
-  const footerThreshold = Math.max(
-    headerAction.getBoundingClientRect().bottom,
-    window.innerHeight - footerRect.height
-  );
-  siteHeader.toggleAttribute("data-at-footer", footerRect.top <= footerThreshold + 1);
 }
 
 function scheduleHeader() {
